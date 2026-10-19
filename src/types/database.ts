@@ -25,9 +25,9 @@ export type Database = {
           Tables: {
             "customers": {
                   Row: {
-                    "address": string | null,"created_at": string,"created_by": string | null,"deleted_at": string | null,"full_name": string,"id": string,"note": string | null,"phone_1": string,"phone_1_digits": string | null,"phone_2": string | null,"phone_2_digits": string | null,"search_text": string | null,"tax_branch": string | null,"tax_id": string | null,"updated_at": string,"updated_by": string | null
+                    "address": string | null,"created_at": string,"created_by": string | null,"deleted_at": string | null,"full_name": string,"id": string,"note": string | null,"phone_1": string,"phone_1_digits": string | null,"phone_2": string | null,"phone_2_digits": string | null,"search_text": string | null,"tax_branch": string | null,"tax_id": string | null,"updated_at": string,"updated_by": string | null,"customer_last_visit_at": string | null,"vehicle_count": number | null
                   }
-                  ComputedFields: never
+                  ComputedFields: "customer_last_visit_at" | "vehicle_count"
                   Insert: {
                     "address"?: string | null,"created_at"?: string,"created_by"?: string | null,"deleted_at"?: string | null,"full_name": string,"id"?: string,"note"?: string | null,"phone_1": string,"phone_1_digits"?: never,"phone_2"?: string | null,"phone_2_digits"?: never,"search_text"?: never,"tax_branch"?: string | null,"tax_id"?: string | null,"updated_at"?: string,"updated_by"?: string | null
                   }
@@ -381,9 +381,9 @@ isOneToOne: false
                   ]
                 },"vehicles": {
                   Row: {
-                    "brand": string,"color": string | null,"created_at": string,"created_by": string | null,"customer_id": string,"deleted_at": string | null,"id": string,"model": string,"note": string | null,"plate_compact": string | null,"plate_number": string | null,"plate_province": string | null,"plate_type": Database["public"]['Enums']["plate_type"],"search_text": string | null,"updated_at": string,"updated_by": string | null,"vin": string | null,"year": number | null
+                    "brand": string,"color": string | null,"created_at": string,"created_by": string | null,"customer_id": string,"deleted_at": string | null,"id": string,"model": string,"note": string | null,"plate_compact": string | null,"plate_number": string | null,"plate_province": string | null,"plate_type": Database["public"]['Enums']["plate_type"],"search_text": string | null,"updated_at": string,"updated_by": string | null,"vin": string | null,"year": number | null,"vehicle_last_mileage": number | null,"vehicle_last_visit_at": string | null
                   }
-                  ComputedFields: never
+                  ComputedFields: "vehicle_last_mileage" | "vehicle_last_visit_at"
                   Insert: {
                     "brand": string,"color"?: string | null,"created_at"?: string,"created_by"?: string | null,"customer_id": string,"deleted_at"?: string | null,"id"?: string,"model": string,"note"?: string | null,"plate_compact"?: never,"plate_number"?: string | null,"plate_province"?: string | null,"plate_type"?: Database["public"]['Enums']["plate_type"],"search_text"?: never,"updated_at"?: string,"updated_by"?: string | null,"vin"?: string | null,"year"?: number | null
                   }
@@ -423,9 +423,67 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "escape_like":
+            "create_vehicle":
+{ Args: { "p_new_customer"?: Json,"p_vehicle": Json }; Returns: string
+                           },
+"customer_last_visit_at":
+{ Args: { "c": Omit<Database["public"]['Tables']["customers"]['Row'], Database["public"]['Tables']["customers"]['ComputedFields']> }; Returns: string
+                           },
+"escape_like":
 { Args: { "input": string }; Returns: string
                            },
+"filter_customers":
+{ Args: { "q": string }; Returns: {
+              "address": string | null,
+"created_at": string,
+"created_by": string | null,
+"deleted_at": string | null,
+"full_name": string,
+"id": string,
+"note": string | null,
+"phone_1": string,
+"phone_1_digits": string | null,
+"phone_2": string | null,
+"phone_2_digits": string | null,
+"search_text": string | null,
+"tax_branch": string | null,
+"tax_id": string | null,
+"updated_at": string,
+"updated_by": string | null
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "customers"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
+"filter_vehicles":
+{ Args: { "q": string }; Returns: {
+              "brand": string,
+"color": string | null,
+"created_at": string,
+"created_by": string | null,
+"customer_id": string,
+"deleted_at": string | null,
+"id": string,
+"model": string,
+"note": string | null,
+"plate_compact": string | null,
+"plate_number": string | null,
+"plate_province": string | null,
+"plate_type": Database["public"]['Enums']["plate_type"],
+"search_text": string | null,
+"updated_at": string,
+"updated_by": string | null,
+"vin": string | null,
+"year": number | null
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "vehicles"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
 "is_active_user":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
@@ -482,6 +540,15 @@ isOneToOne: false
 { Args: { "max_results"?: number,"q": string }; Returns: {
               "id": string,"kind": string,"matched_field": string,"matched_text": string,"meta": Json,"rank": number,"title": string
             }[]
+                           },
+"vehicle_count":
+{ Args: { "c": Omit<Database["public"]['Tables']["customers"]['Row'], Database["public"]['Tables']["customers"]['ComputedFields']> }; Returns: number
+                           },
+"vehicle_last_mileage":
+{ Args: { "v": Omit<Database["public"]['Tables']["vehicles"]['Row'], Database["public"]['Tables']["vehicles"]['ComputedFields']> }; Returns: number
+                           },
+"vehicle_last_visit_at":
+{ Args: { "v": Omit<Database["public"]['Tables']["vehicles"]['Row'], Database["public"]['Tables']["vehicles"]['ComputedFields']> }; Returns: string
                            },
 "void_invoice":
 { Args: { "p_invoice_id": string,"p_reason": string }; Returns: {

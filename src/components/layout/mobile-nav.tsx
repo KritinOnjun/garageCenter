@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { SidebarNav } from "./sidebar-nav";
+import { SidebarNavActive } from "./sidebar-nav";
 
 /** Below 1024px the sidebar becomes a slide-out drawer. */
 export function MobileNav({ showOwnerItems }: { showOwnerItems: boolean }) {
@@ -22,7 +22,7 @@ export function MobileNav({ showOwnerItems }: { showOwnerItems: boolean }) {
         <SheetTitle className="border-b bg-brand-500 px-4 py-4 text-lg font-semibold">
           {t("common.appName")}
         </SheetTitle>
-        <SidebarNav showOwnerItems={showOwnerItems} onNavigate={() => setOpen(false)} />
+        <SidebarNavActive showOwnerItems={showOwnerItems} onNavigate={() => setOpen(false)} />
       </SheetContent>
     </Sheet>
   );

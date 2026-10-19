@@ -10,7 +10,24 @@
     "backToDashboard": "Back to dashboard",
     "skipToContent": "Skip to main content",
     "comingSoonTitle": "Coming soon",
-    "comingSoonDescription": "This page will be available in a later phase."
+    "comingSoonDescription": "This page will be available in a later phase.",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleting": "Deleting…",
+    "back": "Back",
+    "close": "Close",
+    "search": "Search",
+    "clearSearch": "Clear search",
+    "notSet": "—",
+    "view": "View",
+    "requiredMark": "required",
+    "errorUnknown": "Could not save. Please try again.",
+    "errorSession": "Your session has ended. Please sign in again.",
+    "errorNotFound": "This record was not found. It may have been deleted.",
+    "km": "{km, number} km"
   },
   "nav": {
     "label": "Main menu",
@@ -68,7 +85,16 @@
     "required": "This field is required",
     "tooLong": "Too long (maximum {max} characters)",
     "username": "Use only a–z, 0–9 and . _ - (3–32 characters)",
-    "usernameThaiKeyboard": "Usernames use English letters. Switch your keyboard to English."
+    "usernameThaiKeyboard": "Usernames use English letters. Switch your keyboard to English.",
+    "phone": "Enter a valid phone number",
+    "taxId": "Enter a valid tax ID (13 digits)",
+    "year": "Year must be between {min} and {max}",
+    "vin": "VIN: A–Z and 0–9 only (5–30 characters)",
+    "number": "Enter a number",
+    "chooseOwner": "Choose the owner",
+    "chooseProvince": "Choose a province",
+    "duplicatePlate": "This plate is already registered in this province",
+    "duplicateVin": "This VIN is already registered"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -82,5 +108,223 @@
   "errorPage": {
     "title": "Something went wrong",
     "description": "This page can't be shown right now. Please try again."
+  },
+  "pagination": {
+    "label": "Pages",
+    "previous": "Previous",
+    "next": "Next",
+    "summary": "{from, number}–{to, number} of {total, number}",
+    "page": "Page {page, number} of {pages, number}"
+  },
+  "jobStatus": {
+    "received": "Received",
+    "inspecting": "Inspecting",
+    "waiting_parts": "Waiting for parts",
+    "in_progress": "In progress",
+    "completed": "Completed",
+    "delivered": "Delivered",
+    "cancelled": "Cancelled"
+  },
+  "paymentStatus": {
+    "unpaid": "Unpaid",
+    "partial": "Partly paid",
+    "paid": "Paid",
+    "void": "Bill voided"
+  },
+  "itemType": {
+    "part": "Part",
+    "labor": "Labor",
+    "other": "Other"
+  },
+  "docType": {
+    "intake_form": "Intake form",
+    "work_order": "Work order",
+    "repair_list": "Repair list",
+    "invoice_scan": "Bill scan",
+    "photo": "Photo",
+    "other": "Other document"
+  },
+  "plateType": {
+    "normal": "Regular plate",
+    "red": "Red plate (dealer)",
+    "none": "No plate yet"
+  },
+  "plate": {
+    "red": "Red plate",
+    "none": "No plate"
+  },
+  "customers": {
+    "title": "Customers",
+    "new": "New customer",
+    "newTitle": "New customer",
+    "editTitle": "Edit customer",
+    "searchLabel": "Search customers",
+    "searchPlaceholder": "Search name, phone, address…",
+    "columns": {
+      "name": "Name",
+      "phone": "Phone",
+      "vehicles": "Vehicles",
+      "lastVisit": "Last visit"
+    },
+    "empty": {
+      "title": "No customers yet",
+      "description": "Add your first customer to start recording vehicles and repairs."
+    },
+    "noResults": {
+      "title": "No matching customers",
+      "description": "No customers match “{q}”. Try another name or phone number."
+    },
+    "fields": {
+      "fullName": "Name or company name",
+      "phone1": "Main phone",
+      "phone2": "Other phone",
+      "address": "Address",
+      "taxId": "Tax ID",
+      "taxBranch": "Branch",
+      "note": "Note"
+    },
+    "hints": {
+      "taxId": "For company customers who need a tax invoice (13 digits)",
+      "taxBranch": "e.g. Head office or Branch 00001"
+    },
+    "sections": {
+      "taxInvoice": "Tax invoice details (optional)"
+    },
+    "duplicatePhone": "This phone number already belongs to “{name}”",
+    "viewExisting": "View customer",
+    "created": "Customer added",
+    "updated": "Customer saved",
+    "deleted": "Customer deleted",
+    "delete": {
+      "title": "Delete “{name}”?",
+      "description": "The customer will be hidden from lists. Their past jobs and bills are kept.",
+      "confirm": "Delete customer"
+    },
+    "errors": {
+      "hasVehicles": "Can't delete: this customer still has vehicles. Transfer or delete them first."
+    },
+    "detail": {
+      "contact": "Contact",
+      "vehicles": "Vehicles",
+      "jobs": "Repair history",
+      "noVehicles": "No vehicles yet",
+      "noJobs": "No repairs yet",
+      "addVehicle": "Add vehicle",
+      "since": "Customer since {date}",
+      "jobsLimited": "Showing the latest {shown, number}"
+    },
+    "jobColumns": {
+      "date": "Received",
+      "jobNumber": "Job no.",
+      "vehicle": "Vehicle",
+      "complaint": "Complaint",
+      "status": "Status",
+      "bill": "Bill"
+    }
+  },
+  "vehicles": {
+    "title": "Vehicles",
+    "new": "New vehicle",
+    "newTitle": "New vehicle",
+    "editTitle": "Edit vehicle",
+    "searchLabel": "Search vehicles",
+    "searchPlaceholder": "Search plate, brand, model, VIN…",
+    "columns": {
+      "plate": "Plate",
+      "vehicle": "Vehicle",
+      "owner": "Owner",
+      "lastVisit": "Last visit",
+      "mileage": "Last mileage"
+    },
+    "empty": {
+      "title": "No vehicles yet",
+      "description": "Add the first vehicle together with its owner."
+    },
+    "noResults": {
+      "title": "No matching vehicles",
+      "description": "No vehicles match “{q}”. Try a plate, brand or VIN."
+    },
+    "fields": {
+      "owner": "Owner",
+      "brand": "Brand",
+      "model": "Model",
+      "year": "Year",
+      "color": "Color",
+      "vin": "VIN (chassis no.)",
+      "plateType": "Plate type",
+      "plateNumber": "Plate number",
+      "plateProvince": "Province",
+      "note": "Note"
+    },
+    "placeholders": {
+      "plateNumber": "e.g. 1กข 1234",
+      "brand": "Choose or type a brand",
+      "model": "e.g. Vios",
+      "province": "Type to search",
+      "color": "e.g. White"
+    },
+    "hints": {
+      "year": "Gregorian or Buddhist year, e.g. 2019 or 2562",
+      "yearConverted": "{be} BE = {ce}",
+      "vin": "Letters and digits; spaces are removed automatically",
+      "redPlate": "Red plates can be shared by several cars"
+    },
+    "owner": {
+      "existing": "Existing customer",
+      "new": "New customer",
+      "searchPlaceholder": "Type a name or phone number",
+      "noMatches": "No customers found. Try another name or number, or choose “New customer”.",
+      "searching": "Searching…",
+      "typeMore": "Type at least 2 characters",
+      "newSection": "Owner details (new customer)",
+      "lookupFailed": "Could not search customers. Please try typing again."
+    },
+    "created": "Vehicle added",
+    "updated": "Vehicle saved",
+    "deleted": "Vehicle deleted",
+    "delete": {
+      "title": "Delete {plate}?",
+      "description": "The vehicle will be hidden from lists. Its past jobs and bills are kept.",
+      "confirm": "Delete vehicle"
+    },
+    "errors": {
+      "customerDeleted": "The chosen owner has been deleted. Please choose another customer."
+    },
+    "detail": {
+      "info": "Vehicle details",
+      "owner": "Current owner",
+      "history": "Vehicle history",
+      "noHistory": "No repairs yet",
+      "visits": "{count, plural, one {# visit} other {# visits}}",
+      "lastMileage": "Last mileage"
+    },
+    "timeline": {
+      "mileage": "Mileage",
+      "complaint": "Customer complaint",
+      "inspection": "Inspection",
+      "items": "Repair items",
+      "noItems": "No repair items yet",
+      "itemsTotal": "Total",
+      "invoice": "Bill <num>{number}</num>",
+      "documents": "Documents",
+      "broughtBy": "Brought in by <link>{name}</link>",
+      "ownerChanged": "Transferred from {from} to {to}",
+      "nextService": "Next service {date}",
+      "nextServiceKm": "or at {km, number} km",
+      "quantity": "Qty",
+      "unitPrice": "Unit price",
+      "amount": "Amount",
+      "qtyPrice": "{qty, number} × {price}"
+    },
+    "transfer": {
+      "button": "Transfer owner",
+      "title": "Transfer to a new owner",
+      "description": "The vehicle keeps its full repair history and moves to the new owner's list.",
+      "newOwner": "New owner",
+      "confirm": "Transfer",
+      "success": "Vehicle transferred",
+      "sameOwner": "This customer already owns the vehicle"
+    },
+    "noProvince": "No matching province"
   }
 }

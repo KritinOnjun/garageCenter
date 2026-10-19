@@ -7,7 +7,7 @@ import { getCurrentUser, requireUser } from "@/lib/auth/session";
 import { LanguageSwitcher } from "./language-switcher";
 import { MobileNav } from "./mobile-nav";
 import { SearchBox } from "./search-box";
-import { SidebarNav } from "./sidebar-nav";
+import { SidebarNav, SidebarNavActive } from "./sidebar-nav";
 import { UserMenu } from "./user-menu";
 
 // The chrome is static and prerendered. Only the parts that depend on the
@@ -18,7 +18,7 @@ async function isOwner() {
 }
 
 async function SidebarForUser() {
-  return <SidebarNav showOwnerItems={await isOwner()} />;
+  return <SidebarNavActive showOwnerItems={await isOwner()} />;
 }
 
 async function MobileNavForUser() {

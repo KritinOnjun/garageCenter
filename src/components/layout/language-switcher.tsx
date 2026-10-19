@@ -1,14 +1,22 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useTransition } from "react";
+import { Suspense, useTransition } from "react";
 import { cn } from "@/lib/utils";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
 
 /** ไทย / English toggle. Keeps the current page and query; next-intl stores the choice in the locale cookie. */
 export function LanguageSwitcher({ className }: { className?: string }) {
-  const t = useTranslations("language");
+  // The current path is only known at request time on dynamic routes.
+  return (
+    <Suspense fallback={<LanguageButtons className={className} disabled />}>
+      <LanguageSwitcherWithPath className={className} />
+    </Suspense>
+  );
+}
+
+function LanguageSwitcherWithPath({ className }: { className?: string }) {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
@@ -21,6 +29,20 @@ export function LanguageSwitcher({ className }: { className?: string }) {
     });
   }
 
+  return <LanguageButtons className={className} disabled={isPending} onSwitch={switchTo} />;
+}
+
+function LanguageButtons({
+  className,
+  disabled,
+  onSwitch,
+}: {
+  className?: string;
+  disabled: boolean;
+  onSwitch?: (locale: AppLocale) => void;
+}) {
+  const t = useTranslations("language");
+  const locale = useLocale();
   return (
     <div
       role="group"
@@ -35,8 +57,8 @@ export function LanguageSwitcher({ className }: { className?: string }) {
             type="button"
             lang={option}
             aria-pressed={selected}
-            disabled={isPending}
-            onClick={() => switchTo(option)}
+            disabled={disabled}
+            onClick={() => onSwitch?.(option)}
             className={cn(
               "h-9 min-w-14 rounded-md px-3 text-sm font-medium text-slate-900 outline-none focus-visible:ring-3 focus-visible:ring-slate-900 disabled:opacity-60",
               selected ? "bg-slate-900 text-white" : "hover:bg-white",

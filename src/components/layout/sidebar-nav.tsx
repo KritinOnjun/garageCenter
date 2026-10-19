@@ -13,9 +13,18 @@ type SidebarNavProps = {
   onNavigate?: () => void;
 };
 
-export function SidebarNav({ showOwnerItems, onNavigate }: SidebarNavProps) {
+/** Sidebar with the current page highlighted (reads the URL: render inside <Suspense>). */
+export function SidebarNavActive(props: SidebarNavProps) {
+  return <SidebarNav {...props} active={activeNavHref(usePathname())} />;
+}
+
+/** Sidebar links; `active` is the highlighted href (none while the URL is unknown). */
+export function SidebarNav({
+  showOwnerItems,
+  onNavigate,
+  active,
+}: SidebarNavProps & { active?: string }) {
   const t = useTranslations("nav");
-  const active = activeNavHref(usePathname());
   const mainItems = NAV_ITEMS.filter((item) => !item.ownerOnly);
   const ownerItems = showOwnerItems ? NAV_ITEMS.filter((item) => item.ownerOnly) : [];
 

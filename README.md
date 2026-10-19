@@ -3,9 +3,9 @@
 Web app for a small car repair garage in Thailand: customers, vehicles, repair jobs,
 documents and invoices, in Thai and English. Spec: [garage-app-prompt.md](garage-app-prompt.md).
 
-**Status:** Phase 2 (database) done — Phase 1 shell + login, plus the full schema, rules,
-search and seed data. Customer/vehicle/job/invoice screens arrive in Phases 3–6. This README
-is completed in Phase 7 (deploy, user management).
+**Status:** Phase 3 (customers & vehicles) done — Phase 1 shell + login, Phase 2 database,
+plus customer and vehicle screens with the full vehicle history. Jobs, invoices and the dashboard
+arrive in Phases 4–6. This README is completed in Phase 7 (deploy, user management).
 
 ## Stack
 
@@ -158,3 +158,11 @@ tests/unit, tests/e2e      Vitest, Playwright
 - **Money:** `numeric` in the DB; client math in integer satang (`src/lib/format/money.ts`).
 - **Colours:** `#27B7F5` (brand-500) is a fill with dark text only; brand-600 for focus rings,
   brand-700 for links. `tests/unit/theme-contrast.test.ts` enforces WCAG contrast.
+- **Forms:** one Zod schema per form, used by the browser and re-checked by the Server Action.
+  Forms send the **raw input** (`form.getValues()`), not the transformed output, because the
+  server parses it again with the same schema. Server Actions return `ActionResult`
+  (`src/lib/action-result.ts`): error keys, never text; database errors are mapped in
+  `src/lib/db-errors.ts`.
+- **Kept-alive pages:** Cache Components keeps recently visited pages mounted (hidden). Forms reset
+  after a successful save; e2e tests find fields by role (`getByRole`), which skips hidden pages.
+- **Ordering an RPC result** (e.g. `filter_customers`) by a column requires selecting that column.

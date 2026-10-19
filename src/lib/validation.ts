@@ -26,3 +26,13 @@ export function parseVmsg(message: string): { key: string; values?: ValidationVa
   }
   return { key: message.slice(0, index) };
 }
+
+/** First message per field path ("vehicle.brand", "owner.customer.phone_1", …) from a Zod error. */
+export function fieldErrorsFrom(error: { issues: { path: PropertyKey[]; message: string }[] }) {
+  const fieldErrors: Record<string, string> = {};
+  for (const issue of error.issues) {
+    const path = issue.path.map(String).join(".");
+    fieldErrors[path] ??= issue.message;
+  }
+  return fieldErrors;
+}
