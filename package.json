@@ -19,7 +19,8 @@
     "db:status": "supabase status",
     "db:reset": "supabase db reset",
     "db:types": "supabase gen types typescript --local > src/types/database.ts",
-    "user:create": "tsx scripts/create-user.mts"
+    "user:create": "tsx scripts/create-user.mts",
+    "user:set-password": "tsx scripts/set-password.mts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

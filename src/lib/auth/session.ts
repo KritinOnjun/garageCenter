@@ -9,7 +9,7 @@ export type UserRole = Database["public"]["Enums"]["user_role"];
 
 export type CurrentUser = {
   id: string;
-  email: string;
+  username: string;
   displayName: string;
   role: UserRole;
 };
@@ -23,10 +23,10 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   const { data, error } = await supabase.auth.getClaims();
   if (error || !data) return null;
 
-  const { sub: userId, email } = data.claims;
+  const userId = data.claims.sub;
   const { data: profile } = await supabase
     .from("profiles")
-    .select("display_name, role, is_active")
+    .select("username, display_name, role, is_active")
     .eq("id", userId)
     .maybeSingle();
 
@@ -34,7 +34,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
 
   return {
     id: userId,
-    email: email ?? "",
+    username: profile.username,
     displayName: profile.display_name,
     role: profile.role,
   };

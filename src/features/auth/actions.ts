@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { routing } from "@/i18n/routing";
 import { safeNextPath } from "@/lib/auth/redirect";
+import { usernameToEmail } from "@/lib/auth/username";
 import { createClient } from "@/lib/supabase/server";
 import { signInSchema, type SignInError } from "./schema";
 
@@ -14,9 +15,12 @@ export async function signIn(input: unknown): Promise<SignInResult> {
   // The form validates first, so this only happens with tampered input.
   if (!parsed.success) return { ok: false, error: "invalidCredentials" };
 
-  const { email, password, locale, next } = parsed.data;
+  const { username, password, locale, next } = parsed.data;
   const supabase = await createClient();
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: usernameToEmail(username),
+    password,
+  });
 
   if (error) {
     switch (error.code) {

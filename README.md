@@ -22,7 +22,7 @@ pnpm install
 pnpm db:start          # local Supabase in Docker (ports 55320–55329, see supabase/config.toml)
 pnpm db:status         # prints API_URL, PUBLISHABLE_KEY, SECRET_KEY
 cp .env.example .env.local   # paste the three values from db:status
-pnpm user:create --email owner@garage.local --password 'owner-pass-2026' --name 'สมชาย' --role owner
+pnpm user:create --username owner --password 'owner-pass-2026' --name 'สมชาย' --role owner
 pnpm dev               # http://localhost:3000 → redirects to /th
 ```
 
@@ -31,22 +31,29 @@ Supabase Studio (database UI) is at http://127.0.0.1:55323.
 
 ### Environment variables
 
-| Variable                               | Where           | Purpose                                                       |
-| -------------------------------------- | --------------- | ------------------------------------------------------------- |
-| `NEXT_PUBLIC_SUPABASE_URL`             | browser+server  | Supabase API URL                                              |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | browser+server  | Public key; access is limited by Row Level Security           |
-| `SUPABASE_SECRET_KEY`                  | **server only** | Bypasses RLS. Used by `user:create` (and Settings in Phase 7) |
+| Variable                               | Where           | Purpose                                                              |
+| -------------------------------------- | --------------- | -------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`             | browser+server  | Supabase API URL                                                     |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | browser+server  | Public key; access is limited by Row Level Security                  |
+| `SUPABASE_SECRET_KEY`                  | **server only** | Bypasses RLS. Used by the `user:*` scripts (and Settings in Phase 7) |
 
 ## Users
 
-Public sign-up is disabled. The owner creates every account:
+Everyone signs in with a **username + password** — no email needed. Give each worker their
+own account (never a shared login) so jobs, edits and uploads record who did them.
+Public sign-up is disabled; the owner creates every account:
 
 ```bash
-pnpm user:create --email <email> --password <min 8 chars> --name '<display name>' --role owner|staff
+pnpm user:create --username <username> --password <min 8 chars> --name '<display name>' --role owner|staff
+pnpm user:set-password --username <username> --password <new password>   # forgotten password
 ```
 
-New users always start as `staff` (database trigger); the script then sets the role with the
-secret key. Staff can't change their own role (column privileges + RLS).
+- Usernames: 3–32 characters, `a–z 0–9 . _ -`, case-insensitive. The display name can be Thai.
+- Supabase Auth needs an email, so `somchai` is stored as `somchai@garage.local` behind the
+  scenes (`src/lib/auth/username.ts`). That address is never shown and never mailed: accounts
+  are created already confirmed, so no SMTP setup is needed.
+- New users always start as `staff` (database trigger); the script then sets the role with the
+  secret key. Nobody can change their own role or username (column privileges + RLS).
 
 ## Database migrations
 
@@ -73,8 +80,8 @@ pnpm db:types                             # regenerate src/types/database.ts
 The e2e tests expect two local users (override with `E2E_*` env vars):
 
 ```bash
-pnpm user:create --email owner@garage.local --password 'owner-pass-2026' --name 'สมชาย' --role owner
-pnpm user:create --email staff@garage.local --password 'staff-pass-2026' --name 'Somsak' --role staff
+pnpm user:create --username owner --password 'owner-pass-2026' --name 'สมชาย' --role owner
+pnpm user:create --username staff --password 'staff-pass-2026' --name 'Somsak' --role staff
 ```
 
 ## Project layout

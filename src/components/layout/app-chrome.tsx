@@ -26,8 +26,8 @@ async function MobileNavForUser() {
 }
 
 async function UserMenuForUser() {
-  const { displayName, email, role } = await requireUser();
-  return <UserMenu user={{ displayName, email, role }} />;
+  const { displayName, username, role } = await requireUser();
+  return <UserMenu user={{ displayName, username, role }} />;
 }
 
 export function Sidebar() {

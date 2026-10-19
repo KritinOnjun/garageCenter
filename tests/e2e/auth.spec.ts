@@ -2,26 +2,26 @@ import { expect, test, type Page } from "@playwright/test";
 
 // Local test users (create them with `pnpm user:create`, see README).
 const OWNER = {
-  email: process.env.E2E_OWNER_EMAIL ?? "owner@garage.local",
+  username: process.env.E2E_OWNER_USERNAME ?? "owner",
   password: process.env.E2E_OWNER_PASSWORD ?? "owner-pass-2026",
   name: process.env.E2E_OWNER_NAME ?? "สมชาย",
 };
 const STAFF = {
-  email: process.env.E2E_STAFF_EMAIL ?? "staff@garage.local",
+  username: process.env.E2E_STAFF_USERNAME ?? "staff",
   password: process.env.E2E_STAFF_PASSWORD ?? "staff-pass-2026",
   name: process.env.E2E_STAFF_NAME ?? "Somsak",
 };
 
 const TEXT = {
   th: {
-    email: "อีเมล",
+    username: "ชื่อผู้ใช้",
     password: "รหัสผ่าน",
     submit: "เข้าสู่ระบบ",
     settings: "ตั้งค่า",
     jobs: "งานซ่อม",
   },
   en: {
-    email: "Email",
+    username: "Username",
     password: "Password",
     submit: "Sign in",
     settings: "Settings",
@@ -29,9 +29,13 @@ const TEXT = {
   },
 } as const;
 
-async function login(page: Page, locale: "th" | "en", user: { email: string; password: string }) {
+async function login(
+  page: Page,
+  locale: "th" | "en",
+  user: { username: string; password: string },
+) {
   const t = TEXT[locale];
-  await page.getByLabel(t.email).fill(user.email);
+  await page.getByLabel(t.username).fill(user.username);
   await page.getByLabel(t.password, { exact: true }).fill(user.password);
   await page.getByRole("button", { name: t.submit }).click();
 }
@@ -57,10 +61,10 @@ for (const locale of ["th", "en"] as const) {
       page.getByText(locale === "th" ? "กรุณากรอกข้อมูลช่องนี้" : "This field is required").first(),
     ).toBeVisible();
 
-    await login(page, locale, { email: OWNER.email, password: "wrong-password" });
+    await login(page, locale, { username: OWNER.username, password: "wrong-password" });
     await expect(
       page.getByText(
-        locale === "th" ? "อีเมลหรือรหัสผ่านไม่ถูกต้อง" : "Incorrect email or password",
+        locale === "th" ? "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง" : "Incorrect username or password",
       ),
     ).toBeVisible();
     await expect(page).toHaveURL(new RegExp(`/${locale}/login`));

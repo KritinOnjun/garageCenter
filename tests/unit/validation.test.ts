@@ -10,18 +10,27 @@ it("encodes validation keys with values", () => {
   });
 });
 
-it("login schema emits translation keys and normalizes email", () => {
-  const empty = loginSchema.safeParse({ email: "", password: "" });
-  expect(empty.success).toBe(false);
-  expect(empty.error?.issues.map((issue) => [issue.path[0], issue.message])).toEqual([
-    ["email", "required"],
+function firstErrors(input: { username: string; password: string }) {
+  const result = loginSchema.safeParse(input);
+  return result.error?.issues.map((issue) => [issue.path[0], issue.message]);
+}
+
+it("login schema emits translation keys", () => {
+  expect(firstErrors({ username: "", password: "" })).toEqual([
+    ["username", "required"],
     ["password", "required"],
   ]);
+  expect(firstErrors({ username: "ab", password: "x" })).toEqual([["username", "username"]]);
+  expect(firstErrors({ username: "som chai", password: "x" })).toEqual([["username", "username"]]);
+});
 
-  const bad = loginSchema.safeParse({ email: "not-an-email", password: "x" });
-  expect(bad.error?.issues[0]?.message).toBe("email");
+it("tells Thai-keyboard typists to switch to English (one message, not two)", () => {
+  // "somchai" typed with the Thai Kedmanee layout active.
+  expect(firstErrors({ username: "หนทแ้ฟร", password: "x" })).toEqual([
+    ["username", "usernameThaiKeyboard"],
+  ]);
+});
 
-  expect(loginSchema.parse({ email: "  Owner@Garage.TH ", password: "x" }).email).toBe(
-    "owner@garage.th",
-  );
+it("normalizes the username", () => {
+  expect(loginSchema.parse({ username: "  SomChai ", password: "x" }).username).toBe("somchai");
 });

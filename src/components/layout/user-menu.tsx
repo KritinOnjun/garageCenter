@@ -20,7 +20,7 @@ import { signOut } from "@/features/auth/actions";
 import type { UserRole } from "@/lib/auth/session";
 
 type UserMenuProps = {
-  user: { displayName: string; email: string; role: UserRole };
+  user: { displayName: string; username: string; role: UserRole };
 };
 
 /** First user-perceived character, so Thai names keep their vowel/tone marks ("สุ", not "ส"). */
@@ -64,7 +64,9 @@ export function UserMenu({ user }: UserMenuProps) {
         <DropdownMenuGroup>
           <DropdownMenuLabel className="flex flex-col items-start gap-1 px-2 py-2">
             <span className="text-base font-semibold text-foreground">{user.displayName}</span>
-            <span className="max-w-full truncate text-sm text-muted-foreground">{user.email}</span>
+            <span className="max-w-full truncate text-sm text-muted-foreground">
+              {user.username}
+            </span>
             <Badge variant="secondary">{t(`userMenu.roles.${user.role}`)}</Badge>
           </DropdownMenuLabel>
         </DropdownMenuGroup>

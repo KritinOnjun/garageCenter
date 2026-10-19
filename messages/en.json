@@ -46,8 +46,8 @@
   "auth": {
     "login": {
       "title": "Sign in",
-      "subtitle": "Enter your email and password to continue",
-      "email": "Email",
+      "subtitle": "Enter your username and password to continue",
+      "username": "Username",
       "password": "Password",
       "showPassword": "Show password",
       "hidePassword": "Hide password",
@@ -56,7 +56,7 @@
       "help": "Forgot your password or need an account? Ask the garage owner."
     },
     "errors": {
-      "invalidCredentials": "Incorrect email or password",
+      "invalidCredentials": "Incorrect username or password. Check that your keyboard is set to English.",
       "inactive": "This account has been deactivated. Please contact the garage owner.",
       "rateLimited": "Too many sign-in attempts. Please wait a moment and try again.",
       "unknown": "Could not sign in. Please try again."
@@ -66,8 +66,9 @@
   "validation": {
     "invalid": "Invalid value",
     "required": "This field is required",
-    "email": "Enter a valid email address",
-    "tooLong": "Too long (maximum {max} characters)"
+    "tooLong": "Too long (maximum {max} characters)",
+    "username": "Use only a–z, 0–9 and . _ - (3–32 characters)",
+    "usernameThaiKeyboard": "Usernames use English letters. Switch your keyboard to English."
   },
   "dashboard": {
     "title": "Dashboard",

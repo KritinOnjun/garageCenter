@@ -25,7 +25,7 @@ export function LoginForm() {
 
   const form = useForm<LoginInput, unknown, LoginValues>({
     resolver: zodResolver(loginSchema),
-    defaultValues: { email: "", password: "" },
+    defaultValues: { username: "", password: "" },
   });
 
   const onSubmit = form.handleSubmit((values) => {
@@ -53,17 +53,19 @@ export function LoginForm() {
       )}
       <FieldGroup>
         <Controller
-          name="email"
+          name="username"
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="login-email">{t("login.email")}</FieldLabel>
+              <FieldLabel htmlFor="login-username">{t("login.username")}</FieldLabel>
               <Input
                 {...field}
-                id="login-email"
-                type="email"
-                inputMode="email"
+                id="login-username"
+                type="text"
                 autoComplete="username"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 autoFocus
                 aria-invalid={fieldState.invalid}
               />
