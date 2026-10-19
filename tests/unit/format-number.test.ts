@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
-import { formatInteger, normalizeThaiDigits } from "@/lib/format/number";
+import { formatInteger } from "@/lib/format/number";
+import { normalizeThaiDigits } from "@/lib/normalize";
 
 it("formats integers with separators", () => {
   expect(formatInteger(123456, "th")).toBe("123,456");

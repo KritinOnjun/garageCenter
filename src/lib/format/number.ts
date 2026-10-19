@@ -13,10 +13,3 @@ export function formatInteger(value: number, locale: AppLocale): string {
   }
   return formatter.format(value);
 }
-
-const THAI_DIGIT_ZERO = 0x0e50; // ๐
-
-/** Thai digits (๐–๙) → Arabic digits (0–9), so "๑๒๓" can be typed into numeric fields. */
-export function normalizeThaiDigits(text: string): string {
-  return text.replace(/[๐-๙]/g, (digit) => String(digit.charCodeAt(0) - THAI_DIGIT_ZERO));
-}
