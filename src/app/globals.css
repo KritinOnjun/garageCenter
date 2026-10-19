@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Brand scale generated in OKLCH from #27B7F5 (brand-500), same hue.
+ * Contrast rules (checked by tests/unit/theme-contrast.test.ts):
+ *   - brand-500 is a FILL colour only: white text on it is 2.3:1, so it always
+ *     gets dark text (slate-900, 7.8:1).
+ *   - brand-600 (3.5:1 on white) is the minimum for focus rings / UI indicators.
+ *   - brand-700 (5.2:1 on white) is the minimum for text and links on white.
+ */
+@theme {
+  --color-brand-50: #eff9ff;
+  --color-brand-100: #def2ff;
+  --color-brand-200: #bde7fe;
+  --color-brand-300: #8ad5fe;
+  --color-brand-400: #54c6ff;
+  --color-brand-500: #27b7f5;
+  --color-brand-600: #0693c9;
+  --color-brand-700: #0075a1;
+  --color-brand-800: #025e82;
+  --color-brand-900: #024a67;
+  --color-brand-950: #023044;
+
+  /* Thai vowels and tone marks sit above/below the line: never go below 1.6 for body sizes. */
+  --text-xs--line-height: 1.6;
+  --text-sm--line-height: 1.6;
+  --text-base--line-height: 1.6;
+  --text-lg--line-height: 1.6;
+  --text-xl--line-height: 1.5;
+  --text-2xl--line-height: 1.45;
+  --text-3xl--line-height: 1.4;
+  --text-4xl--line-height: 1.35;
+  --leading-none: 1.25;
+  --leading-tight: 1.4;
+  --leading-snug: 1.5;
+}
+
+@theme inline {
+  --font-sans: var(--font-plex-sans-thai), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-link: var(--link);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Light mode only (for now). */
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a; /* slate-900 */
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: var(--color-brand-500);
+  --primary-foreground: #0f172a; /* dark text on brand-500: 7.8:1 */
+  --secondary: #f1f5f9; /* slate-100 */
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569; /* slate-600: 7.6:1 on white, 6.9:1 on muted */
+  --accent: var(--color-brand-50);
+  --accent-foreground: var(--color-brand-900);
+  --destructive: #b91c1c; /* red-700 */
+  --border: #e2e8f0; /* slate-200, decorative dividers */
+  --input: #8291a6; /* form control borders: 3:1 on white */
+  --ring: var(--color-brand-600);
+  --link: var(--color-brand-700);
+  --chart-1: var(--color-brand-500);
+  --chart-2: var(--color-brand-700);
+  --chart-3: #f59e0b;
+  --chart-4: #10b981;
+  --chart-5: #8b5cf6;
+  --radius: 0.5rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: var(--color-brand-500);
+  --sidebar-primary-foreground: #0f172a;
+  --sidebar-accent: var(--color-brand-50);
+  --sidebar-accent-foreground: #0f172a;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: var(--color-brand-600);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  html {
+    @apply font-sans;
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-slate-50 text-foreground antialiased;
+    line-height: 1.6;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  a:not([class]) {
+    @apply text-link underline underline-offset-4;
+  }
+}

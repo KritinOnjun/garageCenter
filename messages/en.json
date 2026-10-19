@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "title": "Garage Manager",
+    "description": "Repair jobs, customers and vehicle history for a car repair garage"
+  },
+  "common": {
+    "appName": "Garage Manager",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "backToDashboard": "Back to dashboard",
+    "skipToContent": "Skip to main content",
+    "comingSoonTitle": "Coming soon",
+    "comingSoonDescription": "This page will be available in a later phase."
+  },
+  "nav": {
+    "label": "Main menu",
+    "dashboard": "Dashboard",
+    "newJob": "New job",
+    "jobs": "Jobs",
+    "customers": "Customers",
+    "vehicles": "Vehicles",
+    "invoices": "Invoices",
+    "settings": "Settings",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "search": {
+    "label": "Search",
+    "placeholder": "Search plate, name, phone, VIN…",
+    "shortcutHint": "Press / or Ctrl+K to search"
+  },
+  "language": {
+    "label": "Language",
+    "th": "ไทย",
+    "en": "English"
+  },
+  "userMenu": {
+    "label": "User menu",
+    "signOut": "Sign out",
+    "signingOut": "Signing out…",
+    "roles": {
+      "owner": "Owner",
+      "staff": "Staff"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Enter your email and password to continue",
+      "email": "Email",
+      "password": "Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "help": "Forgot your password or need an account? Ask the garage owner."
+    },
+    "errors": {
+      "invalidCredentials": "Incorrect email or password",
+      "inactive": "This account has been deactivated. Please contact the garage owner.",
+      "rateLimited": "Too many sign-in attempts. Please wait a moment and try again.",
+      "unknown": "Could not sign in. Please try again."
+    },
+    "signOutFailed": "Could not sign out. Please try again."
+  },
+  "validation": {
+    "invalid": "Invalid value",
+    "required": "This field is required",
+    "email": "Enter a valid email address",
+    "tooLong": "Too long (maximum {max} characters)"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome, {name}",
+    "today": "Today is {date}"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The link may be wrong, or this page has moved."
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "description": "This page can't be shown right now. Please try again."
+  }
+}
