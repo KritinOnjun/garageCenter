@@ -73,18 +73,18 @@ creates the test users `owner` / `owner-pass-2026` and `staff` / `staff-pass-202
 
 ### Data model
 
-| Table                                                      | Notes                                                                                            |
-| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `customers`                                                | soft delete; `phone_*_digits` for duplicate checks; `tax_id`/`tax_branch` for companies          |
-| `vehicles`                                                 | current owner; `plate_type` normal / red (ป้ายแดง) / none; plate unique per province, VIN unique |
-| `vehicle_owner_changes`                                    | written by trigger when a vehicle is transferred                                                 |
-| `jobs`                                                     | one per visit; `JOB-YYYYMM-0001`; status times, service reminder; soft delete                    |
-| `job_status_history`                                       | written by trigger on every status change                                                        |
-| `job_items`                                                | repair lines; `line_total` computed; locked while the job has a live invoice                     |
-| `invoices` / `invoice_items`                               | written only by `issue_invoice()` / `void_invoice()`; copy of lines + customer/vehicle/shop      |
-| `payments`                                                 | cash / transfer / PromptPay / card; keep `paid_amount` / `payment_status` current                |
-| `documents`                                                | scans per job; files in Storage bucket `job-documents`; soft delete                              |
-| `profiles`, `shop_settings`, `provinces`, `vehicle_brands` | users, invoice header, 77 provinces, brand picker + Thai aliases                                 |
+| Table                                                      | Notes                                                                                                                      |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `customers`                                                | soft delete; `phone_*_digits` for duplicate checks; `tax_id`/`tax_branch` for companies                                    |
+| `vehicles`                                                 | current owner; `plate_type` normal / red (ป้ายแดง) / none; plate unique per province, VIN unique                           |
+| `vehicle_owner_changes`                                    | written by trigger when a vehicle is transferred                                                                           |
+| `jobs`                                                     | one per visit; `JOB-YYYYMM-0001`; status times, service reminder; soft delete                                              |
+| `job_status_history`                                       | written by trigger on every status change                                                                                  |
+| `job_items`                                                | repair lines; `line_total` computed; locked while the job has a live invoice                                               |
+| `invoices` / `invoice_items`                               | written only by `issue_invoice()` / `void_invoice()`; copy of lines + customer/vehicle/shop                                |
+| `payments`                                                 | cash / transfer / PromptPay / card; keep `paid_amount` / `payment_status` current                                          |
+| `documents`                                                | scans per job; files in Storage bucket `job-documents`; soft delete                                                        |
+| `profiles`, `shop_settings`, `provinces`, `vehicle_brands` | users, invoice header, 77 provinces (Thai names only), brands (English names only; Thai spellings are search-only aliases) |
 
 Rules enforced **in the database**, so no screen can get them wrong:
 

@@ -98,8 +98,7 @@ begin
   -- Brand names typed in Thai or by alias ("โตโยต้า", "เบนซ์") → canonical brand.
   select coalesce(array_agg(b.name_en), '{}') into v_brands
   from public.vehicle_brands b
-  where public.normalize_search_text(b.name_th) like p_text
-     or exists (select 1 from unnest(b.aliases) a where public.normalize_search_text(a) like p_text);
+  where exists (select 1 from unnest(b.aliases) a where public.normalize_search_text(a) like p_text);
 
   -- Customers ---------------------------------------------------------------
   return query

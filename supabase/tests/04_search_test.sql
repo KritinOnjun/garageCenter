@@ -40,6 +40,8 @@ select is((select matched_field from search_all('ฮฮ 79') where kind = 'vehic
 select is((select matched_field from search_all('wdd205') where kind = 'vehicle'), 'vin', 'finds by VIN (any case)');
 select is((select matched_field from search_all('เบนซ์') where kind = 'vehicle'), 'brand',
   'Thai brand alias finds Mercedes-Benz');
+select is((select matched_field from search_all('โตโยต้า') where kind = 'vehicle' limit 1), 'brand',
+  'Thai brand name (search-only alias) finds Toyota');
 select is((select matched_field from search_all('ภูเก็ต') where kind = 'vehicle'), 'plate_province',
   'finds by province');
 select is((select meta ->> 'customer_name' from search_all('7ฮฮ7979') where kind = 'vehicle'), 'ทดสอบ ค้นหาเจอ',

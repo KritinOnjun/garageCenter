@@ -289,14 +289,14 @@ isOneToOne: false
                   ]
                 },"provinces": {
                   Row: {
-                    "id": number,"name_en": string,"name_th": string,"sort_order": number
+                    "id": number,"name_th": string,"sort_order": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "id": number,"name_en": string,"name_th": string,"sort_order": number
+                    "id": number,"name_th": string,"sort_order": number
                   }
                   Update: {
-                    "id"?: number,"name_en"?: string,"name_th"?: string,"sort_order"?: number
+                    "id"?: number,"name_th"?: string,"sort_order"?: number
                   }
                   Relationships: [
                     
@@ -329,14 +329,14 @@ isOneToOne: false
                   ]
                 },"vehicle_brands": {
                   Row: {
-                    "aliases": (string)[],"name_en": string,"name_th": string,"sort_order": number
+                    "aliases": (string)[],"name_en": string,"sort_order": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "aliases"?: (string)[],"name_en": string,"name_th": string,"sort_order"?: number
+                    "aliases"?: (string)[],"name_en": string,"sort_order"?: number
                   }
                   Update: {
-                    "aliases"?: (string)[],"name_en"?: string,"name_th"?: string,"sort_order"?: number
+                    "aliases"?: (string)[],"name_en"?: string,"sort_order"?: number
                   }
                   Relationships: [
                     
