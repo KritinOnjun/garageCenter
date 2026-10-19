@@ -6,21 +6,23 @@ import { pageCount, PAGE_SIZE } from "@/lib/pagination";
 import { cn } from "@/lib/utils";
 
 type PaginationProps = {
-  pathname: "/customers" | "/vehicles";
+  pathname: "/customers" | "/vehicles" | "/jobs";
   page: number;
   total: number;
   q?: string;
+  /** Other params to keep (e.g. the jobs status filter). */
+  extraQuery?: Record<string, string>;
 };
 
 /** "1–25 of 312" plus previous / next links that keep the search. */
-export function Pagination({ pathname, page, total, q }: PaginationProps) {
+export function Pagination({ pathname, page, total, q, extraQuery }: PaginationProps) {
   const t = useTranslations("pagination");
   const pages = pageCount(total);
   const from = total === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
   const to = Math.min(page * PAGE_SIZE, total);
   const href = (target: number) => ({
     pathname,
-    query: { ...(q ? { q } : {}), ...(target > 1 ? { page: String(target) } : {}) },
+    query: { ...extraQuery, ...(q ? { q } : {}), ...(target > 1 ? { page: String(target) } : {}) },
   });
 
   return (

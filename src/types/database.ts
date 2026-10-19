@@ -205,9 +205,9 @@ isOneToOne: false
                   ]
                 },"jobs": {
                   Row: {
-                    "completed_at": string | null,"created_at": string,"created_by": string | null,"customer_complaint": string | null,"customer_id": string,"deleted_at": string | null,"delivered_at": string | null,"id": string,"inspection_report": string | null,"job_number": string,"mileage_in": number,"next_service_date": string | null,"next_service_mileage": number | null,"received_at": string,"reminder_status": Database["public"]['Enums']["reminder_status"],"search_text": string | null,"status": Database["public"]['Enums']["job_status"],"updated_at": string,"updated_by": string | null,"vehicle_id": string
+                    "completed_at": string | null,"created_at": string,"created_by": string | null,"customer_complaint": string | null,"customer_id": string,"deleted_at": string | null,"delivered_at": string | null,"id": string,"inspection_report": string | null,"job_number": string,"mileage_in": number,"next_service_date": string | null,"next_service_mileage": number | null,"received_at": string,"reminder_status": Database["public"]['Enums']["reminder_status"],"search_text": string | null,"status": Database["public"]['Enums']["job_status"],"updated_at": string,"updated_by": string | null,"vehicle_id": string,"job_items_total": number | null
                   }
-                  ComputedFields: never
+                  ComputedFields: "job_items_total"
                   Insert: {
                     "completed_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"customer_complaint"?: string | null,"customer_id": string,"deleted_at"?: string | null,"delivered_at"?: string | null,"id"?: string,"inspection_report"?: string | null,"job_number": string,"mileage_in": number,"next_service_date"?: string | null,"next_service_mileage"?: number | null,"received_at"?: string,"reminder_status"?: Database["public"]['Enums']["reminder_status"],"search_text"?: never,"status"?: Database["public"]['Enums']["job_status"],"updated_at"?: string,"updated_by"?: string | null,"vehicle_id": string
                   }
@@ -381,9 +381,30 @@ isOneToOne: false
                   ]
                 },"vehicles": {
                   Row: {
-                    "brand": string,"color": string | null,"created_at": string,"created_by": string | null,"customer_id": string,"deleted_at": string | null,"id": string,"model": string,"note": string | null,"plate_compact": string | null,"plate_number": string | null,"plate_province": string | null,"plate_type": Database["public"]['Enums']["plate_type"],"search_text": string | null,"updated_at": string,"updated_by": string | null,"vin": string | null,"year": number | null,"vehicle_last_mileage": number | null,"vehicle_last_visit_at": string | null
+                    "brand": string,"color": string | null,"created_at": string,"created_by": string | null,"customer_id": string,"deleted_at": string | null,"id": string,"model": string,"note": string | null,"plate_compact": string | null,"plate_number": string | null,"plate_province": string | null,"plate_type": Database["public"]['Enums']["plate_type"],"search_text": string | null,"updated_at": string,"updated_by": string | null,"vin": string | null,"year": number | null,"open_job": {
+              "completed_at": string | null,
+"created_at": string,
+"created_by": string | null,
+"customer_complaint": string | null,
+"customer_id": string,
+"deleted_at": string | null,
+"delivered_at": string | null,
+"id": string,
+"inspection_report": string | null,
+"job_number": string,
+"mileage_in": number,
+"next_service_date": string | null,
+"next_service_mileage": number | null,
+"received_at": string,
+"reminder_status": Database["public"]['Enums']["reminder_status"],
+"search_text": string | null,
+"status": Database["public"]['Enums']["job_status"],
+"updated_at": string,
+"updated_by": string | null,
+"vehicle_id": string
+            } | null,"vehicle_last_mileage": number | null,"vehicle_last_visit_at": string | null
                   }
-                  ComputedFields: "vehicle_last_mileage" | "vehicle_last_visit_at"
+                  ComputedFields: "open_job" | "vehicle_last_mileage" | "vehicle_last_visit_at"
                   Insert: {
                     "brand": string,"color"?: string | null,"created_at"?: string,"created_by"?: string | null,"customer_id": string,"deleted_at"?: string | null,"id"?: string,"model": string,"note"?: string | null,"plate_compact"?: never,"plate_number"?: string | null,"plate_province"?: string | null,"plate_type"?: Database["public"]['Enums']["plate_type"],"search_text"?: never,"updated_at"?: string,"updated_by"?: string | null,"vin"?: string | null,"year"?: number | null
                   }
@@ -423,7 +444,36 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "create_vehicle":
+            "create_job":
+{ Args: { "p_customer_complaint"?: string,"p_mileage_in": number,"p_vehicle_id": string }; Returns: {
+              "completed_at": string | null,
+"created_at": string,
+"created_by": string | null,
+"customer_complaint": string | null,
+"customer_id": string,
+"deleted_at": string | null,
+"delivered_at": string | null,
+"id": string,
+"inspection_report": string | null,
+"job_number": string,
+"mileage_in": number,
+"next_service_date": string | null,
+"next_service_mileage": number | null,
+"received_at": string,
+"reminder_status": Database["public"]['Enums']["reminder_status"],
+"search_text": string | null,
+"status": Database["public"]['Enums']["job_status"],
+"updated_at": string,
+"updated_by": string | null,
+"vehicle_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "jobs"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"create_vehicle":
 { Args: { "p_new_customer"?: Json,"p_vehicle": Json }; Returns: string
                            },
 "customer_last_visit_at":
@@ -454,6 +504,35 @@ isOneToOne: false
                           SetofOptions: {
         from: "*"
         to: "customers"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
+"filter_jobs":
+{ Args: { "q": string }; Returns: {
+              "completed_at": string | null,
+"created_at": string,
+"created_by": string | null,
+"customer_complaint": string | null,
+"customer_id": string,
+"deleted_at": string | null,
+"delivered_at": string | null,
+"id": string,
+"inspection_report": string | null,
+"job_number": string,
+"mileage_in": number,
+"next_service_date": string | null,
+"next_service_mileage": number | null,
+"received_at": string,
+"reminder_status": Database["public"]['Enums']["reminder_status"],
+"search_text": string | null,
+"status": Database["public"]['Enums']["job_status"],
+"updated_at": string,
+"updated_by": string | null,
+"vehicle_id": string
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "jobs"
         isOneToOne: false
         isSetofReturn: true
       } },
@@ -521,6 +600,9 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"job_items_total":
+{ Args: { "j": Omit<Database["public"]['Tables']["jobs"]['Row'], Database["public"]['Tables']["jobs"]['ComputedFields']> }; Returns: number
+                           },
 "normalize_phone":
 { Args: { "input": string }; Returns: string
                            },
@@ -535,6 +617,38 @@ isOneToOne: false
                            },
 "normalize_vin":
 { Args: { "input": string }; Returns: string
+                           },
+"open_job":
+{ Args: { "v": Omit<Database["public"]['Tables']["vehicles"]['Row'], Database["public"]['Tables']["vehicles"]['ComputedFields']> }; Returns: {
+              "completed_at": string | null,
+"created_at": string,
+"created_by": string | null,
+"customer_complaint": string | null,
+"customer_id": string,
+"deleted_at": string | null,
+"delivered_at": string | null,
+"id": string,
+"inspection_report": string | null,
+"job_number": string,
+"mileage_in": number,
+"next_service_date": string | null,
+"next_service_mileage": number | null,
+"received_at": string,
+"reminder_status": Database["public"]['Enums']["reminder_status"],
+"search_text": string | null,
+"status": Database["public"]['Enums']["job_status"],
+"updated_at": string,
+"updated_by": string | null,
+"vehicle_id": string
+            }
+                          SetofOptions: {
+          from: "vehicles"
+          to: "jobs"
+          isOneToOne: true
+          isSetofReturn: true
+        } },
+"save_job_items":
+{ Args: { "p_items": Json,"p_job_id": string }; Returns: undefined
                            },
 "search_all":
 { Args: { "max_results"?: number,"q": string }; Returns: {

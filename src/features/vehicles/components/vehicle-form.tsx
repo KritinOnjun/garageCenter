@@ -33,11 +33,20 @@ type ReferenceData = { provinces: string[]; brands: string[] };
 const SECTION = "grid gap-5 rounded-xl bg-white p-6 ring-1 ring-slate-200";
 
 /** New vehicle + its owner (existing customer, or a new one created in the same transaction). */
+type NewVehicleFormProps = ReferenceData & {
+  initialOwner?: CustomerOption;
+  /** Embedded use (intake): called with the new vehicle's id instead of opening its page. */
+  onCreated?: (vehicleId: string) => void;
+  onCancel?: () => void;
+};
+
 export function NewVehicleForm({
   provinces,
   brands,
   initialOwner,
-}: ReferenceData & { initialOwner?: CustomerOption }) {
+  onCreated,
+  onCancel,
+}: NewVehicleFormProps) {
   const t = useTranslations();
   const errorMessage = useActionErrorMessage();
   const validationMessage = useValidationMessage();
@@ -85,7 +94,8 @@ export function NewVehicleForm({
       toast.success(t("vehicles.created"));
       form.reset(defaults);
       setOwner(initialOwner ?? null);
-      router.push(`/vehicles/${result.data.id}`);
+      if (onCreated) onCreated(result.data.id);
+      else router.push(`/vehicles/${result.data.id}`);
     });
   });
 
@@ -164,12 +174,18 @@ export function NewVehicleForm({
         <Button type="submit" size="lg" disabled={isPending}>
           {isPending ? t("common.saving") : t("common.save")}
         </Button>
-        <Link
-          href={initialOwner ? `/customers/${initialOwner.id}` : "/vehicles"}
-          className={buttonVariants({ variant: "outline", size: "lg" })}
-        >
-          {t("common.cancel")}
-        </Link>
+        {onCancel ? (
+          <Button type="button" variant="outline" size="lg" onClick={onCancel}>
+            {t("common.cancel")}
+          </Button>
+        ) : (
+          <Link
+            href={initialOwner ? `/customers/${initialOwner.id}` : "/vehicles"}
+            className={buttonVariants({ variant: "outline", size: "lg" })}
+          >
+            {t("common.cancel")}
+          </Link>
+        )}
       </div>
     </form>
   );

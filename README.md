@@ -3,9 +3,9 @@
 Web app for a small car repair garage in Thailand: customers, vehicles, repair jobs,
 documents and invoices, in Thai and English. Spec: [garage-app-prompt.md](garage-app-prompt.md).
 
-**Status:** Phase 3 (customers & vehicles) done — Phase 1 shell + login, Phase 2 database,
-plus customer and vehicle screens with the full vehicle history. Jobs, invoices and the dashboard
-arrive in Phases 4–6. This README is completed in Phase 7 (deploy, user management).
+**Status:** Phase 4 (jobs) done — login, database, customers & vehicles, plus the intake
+(check-in) flow, the jobs list and the job page (status, repair items, documents). Invoices and
+the dashboard arrive in Phases 5–6. This README is completed in Phase 7 (deploy, user management).
 
 ## Stack
 
@@ -166,3 +166,9 @@ tests/unit, tests/e2e      Vitest, Playwright
 - **Kept-alive pages:** Cache Components keeps recently visited pages mounted (hidden). Forms reset
   after a successful save; e2e tests find fields by role (`getByRole`), which skips hidden pages.
 - **Ordering an RPC result** (e.g. `filter_customers`) by a column requires selecting that column.
+- **Uploads:** the browser prepares files (`src/lib/uploads/prepare.ts`: HEIC → JPEG with the
+  lazily loaded `heic-to` decoder, photos scaled to ≤ 2000 px), uploads them straight to the private
+  `job-documents` bucket, then a Server Action records the row. Server Actions never carry files.
+  `heic-to` bundles libheif (LGPL-3.0), loaded unmodified as a separate chunk.
+- **Repair items:** totals are integer satang on screen (`src/features/jobs/totals.ts`) and computed
+  again by the database (`line_total`, `save_job_items()`), using the same rounding.

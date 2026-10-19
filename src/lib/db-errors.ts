@@ -14,6 +14,10 @@ const UNIQUE_CONSTRAINTS: Record<string, { field: string; message: ValidationKey
 const RAISED: Record<string, string> = {
   customer_has_vehicles: "hasVehicles",
   customer_deleted: "customerDeleted",
+  job_items_locked_by_invoice: "locked",
+  job_not_found: "notFound",
+  document_path_invalid: "invalid",
+  document_immutable: "invalid",
 };
 
 export type MappedDbError = { error: string; fieldErrors?: Record<string, string> };

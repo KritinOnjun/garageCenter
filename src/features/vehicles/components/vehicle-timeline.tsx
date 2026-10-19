@@ -105,7 +105,12 @@ async function JobEntry({ job, currentOwnerId }: { job: VehicleJob; currentOwner
           <time dateTime={job.received_at} className="text-lg font-semibold">
             {formatDate(job.received_at, locale)}
           </time>
-          <span className="font-mono text-muted-foreground">{job.job_number}</span>
+          <Link
+            href={`/jobs/${job.id}`}
+            className="font-mono text-link underline-offset-4 hover:underline"
+          >
+            {job.job_number}
+          </Link>
           <JobStatusBadge status={job.status} />
           <span className="ml-auto tabular-nums">
             {t("mileage")} <strong>{formatInteger(job.mileage_in, locale)}</strong>

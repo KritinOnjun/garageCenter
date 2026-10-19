@@ -76,9 +76,10 @@ test("language switch keeps the page and is remembered", async ({ page }) => {
   await login(page, "th", OWNER);
   await expect(page).toHaveURL(/\/th$/);
 
-  await page.goto("/th/customers?page=2");
+  // A search param (not ?page=, which depends on how many customers exist).
+  await page.goto("/th/customers?q=081");
   await page.getByRole("button", { name: "English" }).click();
-  await expect(page).toHaveURL(/\/en\/customers\?page=2$/);
+  await expect(page).toHaveURL(/\/en\/customers\?q=081$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("heading", { level: 1, name: "Customers" })).toBeVisible();
 

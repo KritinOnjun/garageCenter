@@ -1,4 +1,4 @@
-import { PencilIcon } from "lucide-react";
+import { ClipboardPlusIcon, PencilIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { CardSection, DetailList } from "@/components/display/card-section";
 import { Plate } from "@/components/display/plate";
@@ -49,6 +49,13 @@ export async function VehicleDetailView({ detail }: { detail: VehicleDetail }) {
         }
         actions={
           <>
+            <Link
+              href={{ pathname: "/jobs/new", query: { vehicle: vehicle.id } }}
+              className={buttonVariants()}
+            >
+              <ClipboardPlusIcon data-icon="inline-start" aria-hidden />
+              {t("detail.newJob")}
+            </Link>
             <Link
               href={`/vehicles/${vehicle.id}/edit`}
               className={buttonVariants({ variant: "outline" })}

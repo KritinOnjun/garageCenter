@@ -94,7 +94,12 @@
     "chooseOwner": "Choose the owner",
     "chooseProvince": "Choose a province",
     "duplicatePlate": "This plate is already registered in this province",
-    "duplicateVin": "This VIN is already registered"
+    "duplicateVin": "This VIN is already registered",
+    "mileage": "Mileage must be a number from 0 to 9,999,999",
+    "date": "Invalid date",
+    "chooseVehicle": "Choose a car",
+    "quantity": "Quantity must be more than 0 (up to 2 decimals)",
+    "price": "Price must be 0 or more (up to 2 decimals)"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -296,7 +301,8 @@
       "history": "Vehicle history",
       "noHistory": "No repairs yet",
       "visits": "{count, plural, one {# visit} other {# visits}}",
-      "lastMileage": "Last mileage"
+      "lastMileage": "Last mileage",
+      "newJob": "Check in"
     },
     "timeline": {
       "mileage": "Mileage",
@@ -326,5 +332,159 @@
       "sameOwner": "This customer already owns the vehicle"
     },
     "noProvince": "No matching province"
+  },
+  "jobs": {
+    "title": "Jobs",
+    "new": "New job",
+    "searchLabel": "Search jobs",
+    "searchPlaceholder": "Search job no., plate, customer, complaint…",
+    "filters": {
+      "label": "Job status",
+      "open": "In the shop",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled",
+      "all": "All"
+    },
+    "columns": {
+      "received": "Received",
+      "number": "Job no.",
+      "vehicle": "Vehicle",
+      "customer": "Customer",
+      "complaint": "Complaint",
+      "status": "Status",
+      "total": "Total"
+    },
+    "empty": {
+      "title": "No jobs yet",
+      "description": "Start by checking in the first car."
+    },
+    "emptyFilter": {
+      "title": "No jobs here",
+      "description": "Try another status or show all."
+    },
+    "noResults": {
+      "title": "No matching jobs",
+      "description": "No jobs match “{q}”."
+    },
+    "intake": {
+      "title": "Check in a car",
+      "stepVehicle": "1. Choose the car",
+      "stepDetails": "2. Check-in details",
+      "searchLabel": "Find the car",
+      "searchPlaceholder": "Type a plate, VIN, owner name or phone",
+      "typeMore": "Type at least 2 characters",
+      "searching": "Searching…",
+      "noMatches": "No car found. Try other details or add a new car.",
+      "lookupFailed": "Could not search cars. Please try typing again.",
+      "newVehicle": "Add a new car",
+      "newVehicleTitle": "New car and owner",
+      "backToSearch": "Back to search",
+      "change": "Change car",
+      "lastMileage": "Previous mileage {km, number} km",
+      "lastVisit": "Last visit {date}",
+      "firstVisit": "First visit",
+      "openJob": "This car already has an open job: {number}",
+      "viewOpenJob": "View that job",
+      "fields": {
+        "mileage": "Mileage (km)",
+        "complaint": "Customer complaint",
+        "scans": "Check-in scans / photos"
+      },
+      "complaintPlaceholder": "e.g. A/C not cold, noise from the front left wheel",
+      "mileageLower": "Lower than last time ({km, number} km). Please check.",
+      "submit": "Save check-in",
+      "created": "Checked in: {number}",
+      "uploadsFailed": "{count, plural, one {# file} other {# files}} failed to upload. Try again on the job page."
+    },
+    "detail": {
+      "received": "Received {date}",
+      "vehicle": "Vehicle",
+      "customer": "Customer",
+      "mileage": "Mileage",
+      "status": "Job status",
+      "statusChanged": "Status changed to “{status}”",
+      "cancel": {
+        "title": "Cancel this job?",
+        "description": "Use this when the customer decides not to repair. The job stays in the car's history.",
+        "confirm": "Cancel job",
+        "keep": "Keep job"
+      },
+      "info": {
+        "title": "Job details",
+        "complaint": "Customer complaint",
+        "inspection": "Inspection report",
+        "inspectionPlaceholder": "What was checked, what was found and what should be repaired",
+        "mileage": "Mileage at check-in (km)",
+        "nextServiceDate": "Next service (date)",
+        "nextServiceMileage": "Next service (mileage)",
+        "nextServiceHint": "Puts the car on the dashboard's “service due” list",
+        "saved": "Job details saved"
+      },
+      "history": {
+        "title": "Status history",
+        "by": "by {name}"
+      },
+      "invoice": {
+        "title": "Bill"
+      },
+      "locked": "This job has a bill, so the repair items are locked."
+    },
+    "items": {
+      "title": "Repair items",
+      "add": "Add item",
+      "type": "Type",
+      "description": "Description",
+      "quantity": "Qty",
+      "unitPrice": "Unit price",
+      "amount": "Amount",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "remove": "Remove item",
+      "rowLabel": "Item {n, number}",
+      "subtotal": {
+        "part": "Parts",
+        "labor": "Labor",
+        "other": "Other"
+      },
+      "total": "Total",
+      "empty": "No repair items yet. Press “Add item” to start.",
+      "unsaved": "You have unsaved changes",
+      "saved": "Repair items saved",
+      "discard": "Discard changes",
+      "locked": "Can't change: this job has a bill."
+    },
+    "documents": {
+      "title": "Documents and photos",
+      "type": "Document type",
+      "drop": "Drag files here, or",
+      "choose": "choose files",
+      "hint": "PDF, JPG, PNG, WebP, HEIC (iPhone) · up to 20 MB each · photos are resized automatically",
+      "none": "No documents yet",
+      "status": {
+        "preparing": "Preparing…",
+        "converting": "Converting iPhone photo…",
+        "uploading": "Uploading…",
+        "done": "Uploaded",
+        "failed": "Upload failed",
+        "waiting": "Waiting"
+      },
+      "retry": "Retry",
+      "removeFile": "Remove file",
+      "errors": {
+        "unsupportedType": "This file type isn't supported (PDF and images only)",
+        "tooLarge": "File is larger than 20 MB",
+        "convertFailed": "Could not convert this photo",
+        "uploadFailed": "Upload failed. Please try again."
+      },
+      "uploaded": "{count, plural, one {# file} other {# files}} uploaded",
+      "selected": "Selected files ({count, number})",
+      "preview": "Preview {name}",
+      "open": "Open in a new tab",
+      "delete": "Delete document",
+      "deleteTitle": "Delete “{name}”?",
+      "deleteDescription": "The document will be hidden from this job. The data is kept in the system.",
+      "deleted": "Document deleted",
+      "uploadedBy": "{date} · {name}"
+    }
   }
 }
