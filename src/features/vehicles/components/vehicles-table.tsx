@@ -64,8 +64,7 @@ export async function VehiclesTable({ q, page }: { q: string; page: number }) {
             <TableHead className="px-4">{t("columns.plate")}</TableHead>
             <TableHead>{t("columns.vehicle")}</TableHead>
             <TableHead>{t("columns.owner")}</TableHead>
-            <TableHead>{t("columns.lastVisit")}</TableHead>
-            <TableHead className="px-4 text-right">{t("columns.mileage")}</TableHead>
+            <TableHead className="px-4">{t("columns.lastVisit")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -112,15 +111,15 @@ export async function VehiclesTable({ q, page }: { q: string; page: number }) {
                   tc("notSet")
                 )}
               </TableCell>
-              <TableCell className="whitespace-nowrap">
+              <TableCell className="px-4 whitespace-nowrap">
                 {vehicle.vehicle_last_visit_at
                   ? formatDate(vehicle.vehicle_last_visit_at, locale)
                   : tc("notSet")}
-              </TableCell>
-              <TableCell className="px-4 text-right whitespace-nowrap tabular-nums">
-                {vehicle.vehicle_last_mileage != null
-                  ? tc("km", { km: vehicle.vehicle_last_mileage })
-                  : tc("notSet")}
+                {vehicle.vehicle_last_mileage != null && (
+                  <div className="text-muted-foreground tabular-nums">
+                    {tc("km", { km: vehicle.vehicle_last_mileage })}
+                  </div>
+                )}
               </TableCell>
             </TableRow>
           ))}

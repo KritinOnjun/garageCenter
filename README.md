@@ -3,9 +3,9 @@
 Web app for a small car repair garage in Thailand: customers, vehicles, repair jobs,
 documents and invoices, in Thai and English. Spec: [garage-app-prompt.md](garage-app-prompt.md).
 
-**Status:** Phase 4 (jobs) done — login, database, customers & vehicles, plus the intake
-(check-in) flow, the jobs list and the job page (status, repair items, documents). Invoices and
-the dashboard arrive in Phases 5–6. This README is completed in Phase 7 (deploy, user management).
+**Status:** Phase 5 (bills) done — login, database, customers & vehicles, jobs, plus recording the
+handwritten bills and their payments. The dashboard and global search arrive in Phase 6. This README
+is completed in Phase 7 (deploy, user management).
 
 ## Stack
 
@@ -172,3 +172,10 @@ tests/unit, tests/e2e      Vitest, Playwright
   `heic-to` bundles libheif (LGPL-3.0), loaded unmodified as a separate chunk.
 - **Repair items:** totals are integer satang on screen (`src/features/jobs/totals.ts`) and computed
   again by the database (`line_total`, `save_job_items()`), using the same rounding.
+- **Bills are handwritten** on paper; the app only records them (`record_bill()`): the total as
+  written (pre-filled from the repair items), the bill-book number, date, note and an optional photo
+  (`invoice_scan` document). No printing and no VAT calculation. The system still assigns its own
+  `INV-YYYYMM-0001`. Payments keep `paid_amount` / `payment_status` current; the owner can void a
+  bill (the number is never reused) and record a corrected one.
+- **Single-row RPCs** (`create_job`, `record_bill`): don't call `.single()` on them — supabase-js
+  then types the result as `never`, which compiles but hides mistakes.

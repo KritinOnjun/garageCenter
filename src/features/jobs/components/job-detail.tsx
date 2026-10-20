@@ -1,13 +1,15 @@
-import { CarFrontIcon, ReceiptTextIcon, UserIcon } from "lucide-react";
+import { CarFrontIcon, UserIcon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { CardSection } from "@/components/display/card-section";
 import { Plate } from "@/components/display/plate";
-import { JobStatusBadge, PaymentBadge } from "@/components/display/status-badges";
+import { JobStatusBadge } from "@/components/display/status-badges";
 import { PageHeader } from "@/components/layout/page-header";
+import { BillPanel } from "@/features/bills/components/bill-panel";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import { getCurrentUser } from "@/lib/auth/session";
 import { formatDate } from "@/lib/format/date";
-import { formatMoney } from "@/lib/format/money";
+import { toSatang } from "@/lib/format/money";
 import { formatInteger } from "@/lib/format/number";
 import type { JobDetail } from "../queries";
 import { JobDetailsForm } from "./job-details-form";
@@ -16,9 +18,14 @@ import { JobItemsEditor } from "./job-items-editor";
 import { JobStatusStepper } from "./job-status-stepper";
 
 export async function JobDetailView({ detail }: { detail: JobDetail }) {
-  const [t, locale] = await Promise.all([getTranslations(), getLocale() as Promise<AppLocale>]);
+  const [t, locale, user] = await Promise.all([
+    getTranslations(),
+    getLocale() as Promise<AppLocale>,
+    getCurrentUser(),
+  ]);
   const { job, vehicle, customer, items, documents, history, invoices, previousMileage } = detail;
   const liveInvoice = invoices.find((invoice) => invoice.status === "issued");
+  const itemsTotalSatang = items.reduce((sum, item) => sum + toSatang(item.line_total ?? 0), 0);
   const itemRows = items.map((item) => ({
     id: item.id,
     type: item.type,
@@ -125,29 +132,22 @@ export async function JobDetailView({ detail }: { detail: JobDetail }) {
           />
         </CardSection>
 
+        <CardSection title={t("bills.title")}>
+          <BillPanel
+            jobId={job.id}
+            vehicleId={vehicle.id}
+            jobCancelled={job.status === "cancelled"}
+            itemsTotalSatang={itemsTotalSatang}
+            bills={invoices}
+            isOwner={user?.role === "owner"}
+          />
+        </CardSection>
+
         <CardSection title={t("jobs.documents.title")}>
           <JobDocuments jobId={job.id} vehicleId={vehicle.id} documents={documents} />
         </CardSection>
 
         <div className="grid gap-6 lg:grid-cols-2">
-          {invoices.length > 0 && (
-            <CardSection title={t("jobs.detail.invoice.title")}>
-              <ul className="grid gap-2">
-                {invoices.map((invoice) => (
-                  <li key={invoice.id} className="flex flex-wrap items-center gap-3">
-                    <ReceiptTextIcon className="size-5 text-slate-500" aria-hidden />
-                    <span className="font-mono">{invoice.invoice_number}</span>
-                    <span className="font-semibold tabular-nums">
-                      {formatMoney(invoice.total, locale)}
-                    </span>
-                    <PaymentBadge
-                      status={invoice.status === "void" ? "void" : invoice.payment_status}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </CardSection>
-          )}
           <CardSection title={t("jobs.detail.history.title")}>
             <ol className="grid gap-2">
               {history.map((entry) => (

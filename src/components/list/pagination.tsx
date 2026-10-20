@@ -6,7 +6,7 @@ import { pageCount, PAGE_SIZE } from "@/lib/pagination";
 import { cn } from "@/lib/utils";
 
 type PaginationProps = {
-  pathname: "/customers" | "/vehicles" | "/jobs";
+  pathname: "/customers" | "/vehicles" | "/jobs" | "/invoices";
   page: number;
   total: number;
   q?: string;

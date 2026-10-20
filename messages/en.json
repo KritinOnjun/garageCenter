@@ -27,7 +27,8 @@
     "errorUnknown": "Could not save. Please try again.",
     "errorSession": "Your session has ended. Please sign in again.",
     "errorNotFound": "This record was not found. It may have been deleted.",
-    "km": "{km, number} km"
+    "km": "{km, number} km",
+    "errorNotAllowed": "You don't have permission to do this."
   },
   "nav": {
     "label": "Main menu",
@@ -36,7 +37,7 @@
     "jobs": "Jobs",
     "customers": "Customers",
     "vehicles": "Vehicles",
-    "invoices": "Invoices",
+    "invoices": "Bills",
     "settings": "Settings",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
@@ -99,7 +100,10 @@
     "date": "Invalid date",
     "chooseVehicle": "Choose a car",
     "quantity": "Quantity must be more than 0 (up to 2 decimals)",
-    "price": "Price must be 0 or more (up to 2 decimals)"
+    "price": "Price must be 0 or more (up to 2 decimals)",
+    "amount": "Enter an amount (up to 2 decimals)",
+    "positiveAmount": "Amount must be more than 0",
+    "dateFuture": "The date can't be in the future"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -485,6 +489,106 @@
       "deleteDescription": "The document will be hidden from this job. The data is kept in the system.",
       "deleted": "Document deleted",
       "uploadedBy": "{date} · {name}"
+    }
+  },
+  "bills": {
+    "title": "Bills",
+    "searchLabel": "Search bills",
+    "searchPlaceholder": "Search bill no., customer, plate, job no.…",
+    "filters": {
+      "label": "Payment",
+      "unpaid": "Unpaid",
+      "paid": "Paid",
+      "void": "Voided",
+      "all": "All"
+    },
+    "outstanding": "Total outstanding",
+    "outstandingCount": "{count, plural, one {# bill} other {# bills}}",
+    "columns": {
+      "date": "Date",
+      "number": "Bill no.",
+      "job": "Job",
+      "customer": "Customer / vehicle",
+      "total": "Total",
+      "balance": "Balance",
+      "status": "Status"
+    },
+    "paperShort": "Book {number}",
+    "empty": {
+      "title": "No bills yet",
+      "description": "Record bills from a job's page."
+    },
+    "emptyFilter": {
+      "title": "No bills here",
+      "description": "Try another status or show all."
+    },
+    "noResults": {
+      "title": "No matching bills",
+      "description": "No bills match “{q}”."
+    },
+    "record": {
+      "title": "Record the bill",
+      "intro": "Enter the details from the handwritten bill.",
+      "total": "Bill total (THB)",
+      "totalHint": "Starts from the repair items ({amount}); change it if the bill differs.",
+      "paperNumber": "Bill-book number",
+      "paperNumberHint": "e.g. 12/345 (optional)",
+      "issuedOn": "Bill date",
+      "note": "Note",
+      "paidNow": "Paid in full now",
+      "method": "Payment method",
+      "scan": "Photo of the bill (optional)",
+      "submit": "Save bill",
+      "saved": "Bill {number} saved",
+      "cancelledJob": "A cancelled job can't have a bill."
+    },
+    "detail": {
+      "number": "Bill no.",
+      "paperNumber": "Bill-book no.",
+      "date": "Date",
+      "total": "Total",
+      "paid": "Paid",
+      "balance": "Balance",
+      "note": "Note",
+      "voidedBills": "Voided bills",
+      "voided": "Voided {date}: {reason}"
+    },
+    "payments": {
+      "title": "Payments",
+      "none": "No payments yet",
+      "add": "Record payment",
+      "amount": "Amount (THB)",
+      "method": "Method",
+      "paidOn": "Date",
+      "note": "Note",
+      "submit": "Save payment",
+      "saved": "Payment saved",
+      "exceeds": "More than the outstanding balance",
+      "fullyPaid": "Paid in full",
+      "delete": "Delete payment",
+      "deleteTitle": "Delete the payment of {amount}?",
+      "deleteDescription": "Use this to correct a mistake. The balance is recalculated.",
+      "deleted": "Payment deleted"
+    },
+    "methods": {
+      "cash": "Cash",
+      "transfer": "Bank transfer",
+      "promptpay": "PromptPay",
+      "card": "Card",
+      "other": "Other"
+    },
+    "void": {
+      "button": "Void bill",
+      "title": "Void bill {number}?",
+      "description": "Use this when the bill was recorded wrongly. Its number is never reused; afterwards you can edit the repair items and record a new bill.",
+      "reason": "Reason",
+      "confirm": "Void bill",
+      "done": "Bill voided"
+    },
+    "errors": {
+      "alreadyBilled": "This job already has a bill",
+      "jobCancelled": "A cancelled job can't have a bill",
+      "voided": "This bill has been voided"
     }
   }
 }

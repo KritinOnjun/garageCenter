@@ -109,14 +109,14 @@ isOneToOne: false
                   ]
                 },"invoices": {
                   Row: {
-                    "created_at": string,"created_by": string | null,"discount": number,"id": string,"invoice_number": string,"issued_at": string,"job_id": string,"paid_amount": number,"paid_at": string | null,"payment_status": Database["public"]['Enums']["payment_status"],"snapshot": NonNullable<Json>,"status": Database["public"]['Enums']["invoice_status"],"subtotal": number,"total": number,"updated_at": string,"updated_by": string | null,"vat_amount": number,"vat_inclusive": boolean,"vat_rate": number,"void_reason": string | null,"voided_at": string | null,"voided_by": string | null
+                    "created_at": string,"created_by": string | null,"discount": number,"id": string,"invoice_number": string,"issued_at": string,"job_id": string,"note": string | null,"paid_amount": number,"paid_at": string | null,"paper_number": string | null,"payment_status": Database["public"]['Enums']["payment_status"],"snapshot": NonNullable<Json>,"status": Database["public"]['Enums']["invoice_status"],"subtotal": number,"total": number,"updated_at": string,"updated_by": string | null,"vat_amount": number,"vat_inclusive": boolean,"vat_rate": number,"void_reason": string | null,"voided_at": string | null,"voided_by": string | null,"balance": number | null
                   }
-                  ComputedFields: never
+                  ComputedFields: "balance"
                   Insert: {
-                    "created_at"?: string,"created_by"?: string | null,"discount"?: number,"id"?: string,"invoice_number": string,"issued_at"?: string,"job_id": string,"paid_amount"?: number,"paid_at"?: string | null,"payment_status"?: Database["public"]['Enums']["payment_status"],"snapshot": NonNullable<Json>,"status"?: Database["public"]['Enums']["invoice_status"],"subtotal": number,"total": number,"updated_at"?: string,"updated_by"?: string | null,"vat_amount"?: number,"vat_inclusive"?: boolean,"vat_rate"?: number,"void_reason"?: string | null,"voided_at"?: string | null,"voided_by"?: string | null
+                    "created_at"?: string,"created_by"?: string | null,"discount"?: number,"id"?: string,"invoice_number": string,"issued_at"?: string,"job_id": string,"note"?: string | null,"paid_amount"?: number,"paid_at"?: string | null,"paper_number"?: string | null,"payment_status"?: Database["public"]['Enums']["payment_status"],"snapshot": NonNullable<Json>,"status"?: Database["public"]['Enums']["invoice_status"],"subtotal": number,"total": number,"updated_at"?: string,"updated_by"?: string | null,"vat_amount"?: number,"vat_inclusive"?: boolean,"vat_rate"?: number,"void_reason"?: string | null,"voided_at"?: string | null,"voided_by"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"created_by"?: string | null,"discount"?: number,"id"?: string,"invoice_number"?: string,"issued_at"?: string,"job_id"?: string,"paid_amount"?: number,"paid_at"?: string | null,"payment_status"?: Database["public"]['Enums']["payment_status"],"snapshot"?: NonNullable<Json>,"status"?: Database["public"]['Enums']["invoice_status"],"subtotal"?: number,"total"?: number,"updated_at"?: string,"updated_by"?: string | null,"vat_amount"?: number,"vat_inclusive"?: boolean,"vat_rate"?: number,"void_reason"?: string | null,"voided_at"?: string | null,"voided_by"?: string | null
+                    "created_at"?: string,"created_by"?: string | null,"discount"?: number,"id"?: string,"invoice_number"?: string,"issued_at"?: string,"job_id"?: string,"note"?: string | null,"paid_amount"?: number,"paid_at"?: string | null,"paper_number"?: string | null,"payment_status"?: Database["public"]['Enums']["payment_status"],"snapshot"?: NonNullable<Json>,"status"?: Database["public"]['Enums']["invoice_status"],"subtotal"?: number,"total"?: number,"updated_at"?: string,"updated_by"?: string | null,"vat_amount"?: number,"vat_inclusive"?: boolean,"vat_rate"?: number,"void_reason"?: string | null,"voided_at"?: string | null,"voided_by"?: string | null
                   }
                   Relationships: [
                     {
@@ -444,7 +444,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "create_job":
+            "balance":
+{ Args: { "i": Omit<Database["public"]['Tables']["invoices"]['Row'], Database["public"]['Tables']["invoices"]['ComputedFields']> }; Returns: number
+                           },
+"create_job":
 { Args: { "p_customer_complaint"?: string,"p_mileage_in": number,"p_vehicle_id": string }; Returns: {
               "completed_at": string | null,
 "created_at": string,
@@ -504,6 +507,39 @@ isOneToOne: false
                           SetofOptions: {
         from: "*"
         to: "customers"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
+"filter_invoices":
+{ Args: { "q": string }; Returns: {
+              "created_at": string,
+"created_by": string | null,
+"discount": number,
+"id": string,
+"invoice_number": string,
+"issued_at": string,
+"job_id": string,
+"note": string | null,
+"paid_amount": number,
+"paid_at": string | null,
+"paper_number": string | null,
+"payment_status": Database["public"]['Enums']["payment_status"],
+"snapshot": NonNullable<Json>,
+"status": Database["public"]['Enums']["invoice_status"],
+"subtotal": number,
+"total": number,
+"updated_at": string,
+"updated_by": string | null,
+"vat_amount": number,
+"vat_inclusive": boolean,
+"vat_rate": number,
+"void_reason": string | null,
+"voided_at": string | null,
+"voided_by": string | null
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "invoices"
         isOneToOne: false
         isSetofReturn: true
       } },
@@ -578,8 +614,10 @@ isOneToOne: false
 "invoice_number": string,
 "issued_at": string,
 "job_id": string,
+"note": string | null,
 "paid_amount": number,
 "paid_at": string | null,
+"paper_number": string | null,
 "payment_status": Database["public"]['Enums']["payment_status"],
 "snapshot": NonNullable<Json>,
 "status": Database["public"]['Enums']["invoice_status"],
@@ -647,6 +685,39 @@ isOneToOne: false
           isOneToOne: true
           isSetofReturn: true
         } },
+"record_bill":
+{ Args: { "p_issued_on"?: string,"p_job_id": string,"p_note"?: string,"p_paper_number"?: string,"p_total": number }; Returns: {
+              "created_at": string,
+"created_by": string | null,
+"discount": number,
+"id": string,
+"invoice_number": string,
+"issued_at": string,
+"job_id": string,
+"note": string | null,
+"paid_amount": number,
+"paid_at": string | null,
+"paper_number": string | null,
+"payment_status": Database["public"]['Enums']["payment_status"],
+"snapshot": NonNullable<Json>,
+"status": Database["public"]['Enums']["invoice_status"],
+"subtotal": number,
+"total": number,
+"updated_at": string,
+"updated_by": string | null,
+"vat_amount": number,
+"vat_inclusive": boolean,
+"vat_rate": number,
+"void_reason": string | null,
+"voided_at": string | null,
+"voided_by": string | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "invoices"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "save_job_items":
 { Args: { "p_items": Json,"p_job_id": string }; Returns: undefined
                            },
@@ -673,8 +744,10 @@ isOneToOne: false
 "invoice_number": string,
 "issued_at": string,
 "job_id": string,
+"note": string | null,
 "paid_amount": number,
 "paid_at": string | null,
+"paper_number": string | null,
 "payment_status": Database["public"]['Enums']["payment_status"],
 "snapshot": NonNullable<Json>,
 "status": Database["public"]['Enums']["invoice_status"],

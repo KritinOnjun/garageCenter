@@ -38,8 +38,8 @@ export async function createJob(
         ? { p_customer_complaint: parsed.data.customer_complaint }
         : {}),
     })
-    .select("id, job_number, vehicle_id")
-    .single();
+    // A function returning ONE row: no .single() (it would type the result as never).
+    .select("id, job_number, vehicle_id");
   if (error) return dbFailure("createJob", error);
   refresh();
   return ok(data);

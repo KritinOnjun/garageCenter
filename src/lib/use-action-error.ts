@@ -19,6 +19,8 @@ export function useActionErrorMessage() {
           return t("errorSession");
         case "notFound":
           return t("errorNotFound");
+        case "notAllowed":
+          return t("errorNotAllowed");
         default:
           return t("errorUnknown");
       }

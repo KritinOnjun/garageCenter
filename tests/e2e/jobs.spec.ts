@@ -137,7 +137,11 @@ test("job page: status, repair items with live totals, details, documents", asyn
 
   // Documents: typed upload, preview, delete; unsupported file rejected
   await page.getByRole("combobox", { name: "ประเภทเอกสาร" }).selectOption("repair_list");
-  await visibleFileInput(page).setInputFiles([PNG]);
+  // The job page has two uploaders (bill photo, documents): use the documents one.
+  const documentsSection = page
+    .locator("section")
+    .filter({ has: page.getByRole("heading", { name: "เอกสารและรูปถ่าย" }) });
+  await documentsSection.locator('input[type="file"]').setInputFiles([PNG]);
   await expect(page.getByText("อัปโหลดแล้ว 1 ไฟล์")).toBeVisible();
   await expect(page.getByRole("heading", { name: "ใบรายการซ่อม" })).toBeVisible();
 
@@ -151,7 +155,7 @@ test("job page: status, repair items with live totals, details, documents", asyn
   await expect(page.getByText("ลบเอกสารแล้ว")).toBeVisible();
   await expect(page.getByText("ยังไม่มีเอกสาร")).toBeVisible();
 
-  await visibleFileInput(page).setInputFiles({
+  await documentsSection.locator('input[type="file"]').setInputFiles({
     name: "notes.txt",
     mimeType: "text/plain",
     buffer: Buffer.from("x"),

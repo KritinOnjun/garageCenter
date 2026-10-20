@@ -107,11 +107,10 @@ export async function JobsTable({
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="px-4">{t("columns.received")}</TableHead>
-            <TableHead>{t("columns.number")}</TableHead>
+            <TableHead className="px-4">{t("columns.number")}</TableHead>
             <TableHead>{t("columns.vehicle")}</TableHead>
             <TableHead>{t("columns.customer")}</TableHead>
-            <TableHead>{t("columns.complaint")}</TableHead>
+            <TableHead className="hidden xl:table-cell">{t("columns.complaint")}</TableHead>
             <TableHead>{t("columns.status")}</TableHead>
             <TableHead className="px-4 text-right">{t("columns.total")}</TableHead>
           </TableRow>
@@ -120,15 +119,15 @@ export async function JobsTable({
           {rows.map((job) => (
             <TableRow key={job.id}>
               <TableCell className="px-4 whitespace-nowrap">
-                {formatDate(job.received_at, locale, "dateTime")}
-              </TableCell>
-              <TableCell className="whitespace-nowrap">
                 <Link
                   href={`/jobs/${job.id}`}
                   className="font-mono font-medium text-link underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring"
                 >
                   {job.job_number}
                 </Link>
+                <div className="text-muted-foreground">
+                  {formatDate(job.received_at, locale, "dateTime")}
+                </div>
               </TableCell>
               <TableCell>
                 {job.vehicles ? (
@@ -141,7 +140,7 @@ export async function JobsTable({
                       plateNumber={job.vehicles.plate_number}
                       province={job.vehicles.plate_province}
                     />
-                    <span className="hidden text-muted-foreground xl:inline">{`${job.vehicles.brand} ${job.vehicles.model}`}</span>
+                    <span className="hidden text-muted-foreground 2xl:inline">{`${job.vehicles.brand} ${job.vehicles.model}`}</span>
                   </Link>
                 ) : (
                   tc("notSet")
@@ -159,7 +158,10 @@ export async function JobsTable({
                   tc("notSet")
                 )}
               </TableCell>
-              <TableCell className="max-w-64 truncate" title={job.customer_complaint ?? undefined}>
+              <TableCell
+                className="hidden max-w-64 truncate xl:table-cell"
+                title={job.customer_complaint ?? undefined}
+              >
                 {job.customer_complaint ?? tc("notSet")}
               </TableCell>
               <TableCell>

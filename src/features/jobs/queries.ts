@@ -95,9 +95,14 @@ export async function getJobDetail(id: string) {
       .order("changed_at", { ascending: false }),
     supabase
       .from("invoices")
-      .select("id, invoice_number, status, total, payment_status, paid_amount, issued_at")
+      .select(
+        `id, invoice_number, paper_number, note, status, total, payment_status, paid_amount, issued_at,
+         voided_at, void_reason,
+         payments(id, amount, method, paid_at, note, recorder:profiles!payments_created_by_fkey(display_name))`,
+      )
       .eq("job_id", id)
-      .order("issued_at", { ascending: false }),
+      .order("issued_at", { ascending: false })
+      .order("paid_at", { referencedTable: "payments" }),
   ]);
 
   for (const result of [job, items, documents, history, invoices]) {
@@ -143,4 +148,5 @@ export async function getJobDetail(id: string) {
 }
 
 export type JobDetail = NonNullable<Awaited<ReturnType<typeof getJobDetail>>>;
+export type JobBill = JobDetail["invoices"][number];
 export type JobDocument = JobDetail["documents"][number];

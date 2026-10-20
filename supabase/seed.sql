@@ -298,4 +298,12 @@ set next_service_date = current_date + (array[-12, -5, -1, 0, 3, 7, 10, 13])[p.n
 from picked p
 where j.id = p.id and p.n <= 8;
 
+-- Handwritten bills: the number from the paper bill book ("book/number"), in date order.
+with numbered as (
+  select id, row_number() over (order by issued_at) - 1 as n from public.invoices
+)
+update public.invoices i
+set paper_number = (1 + n / 50) || '/' || lpad((1 + n % 50)::text, 3, '0')
+from numbered where numbered.id = i.id;
+
 drop table seed_scenarios;
