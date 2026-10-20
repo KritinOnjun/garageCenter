@@ -205,14 +205,14 @@ isOneToOne: false
                   ]
                 },"jobs": {
                   Row: {
-                    "completed_at": string | null,"created_at": string,"created_by": string | null,"customer_complaint": string | null,"customer_id": string,"deleted_at": string | null,"delivered_at": string | null,"id": string,"inspection_report": string | null,"job_number": string,"mileage_in": number,"next_service_date": string | null,"next_service_mileage": number | null,"received_at": string,"reminder_status": Database["public"]['Enums']["reminder_status"],"search_text": string | null,"status": Database["public"]['Enums']["job_status"],"updated_at": string,"updated_by": string | null,"vehicle_id": string,"job_items_total": number | null
+                    "completed_at": string | null,"created_at": string,"created_by": string | null,"customer_complaint": string | null,"customer_id": string,"deleted_at": string | null,"delivered_at": string | null,"id": string,"inspection_report": string | null,"job_number": string,"mileage_in": number,"next_service_date": string | null,"next_service_mileage": number | null,"received_at": string,"reminder_notified_at": string | null,"reminder_status": Database["public"]['Enums']["reminder_status"],"search_text": string | null,"status": Database["public"]['Enums']["job_status"],"updated_at": string,"updated_by": string | null,"vehicle_id": string,"job_items_total": number | null
                   }
                   ComputedFields: "job_items_total"
                   Insert: {
-                    "completed_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"customer_complaint"?: string | null,"customer_id": string,"deleted_at"?: string | null,"delivered_at"?: string | null,"id"?: string,"inspection_report"?: string | null,"job_number": string,"mileage_in": number,"next_service_date"?: string | null,"next_service_mileage"?: number | null,"received_at"?: string,"reminder_status"?: Database["public"]['Enums']["reminder_status"],"search_text"?: never,"status"?: Database["public"]['Enums']["job_status"],"updated_at"?: string,"updated_by"?: string | null,"vehicle_id": string
+                    "completed_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"customer_complaint"?: string | null,"customer_id": string,"deleted_at"?: string | null,"delivered_at"?: string | null,"id"?: string,"inspection_report"?: string | null,"job_number": string,"mileage_in": number,"next_service_date"?: string | null,"next_service_mileage"?: number | null,"received_at"?: string,"reminder_notified_at"?: string | null,"reminder_status"?: Database["public"]['Enums']["reminder_status"],"search_text"?: never,"status"?: Database["public"]['Enums']["job_status"],"updated_at"?: string,"updated_by"?: string | null,"vehicle_id": string
                   }
                   Update: {
-                    "completed_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"customer_complaint"?: string | null,"customer_id"?: string,"deleted_at"?: string | null,"delivered_at"?: string | null,"id"?: string,"inspection_report"?: string | null,"job_number"?: string,"mileage_in"?: number,"next_service_date"?: string | null,"next_service_mileage"?: number | null,"received_at"?: string,"reminder_status"?: Database["public"]['Enums']["reminder_status"],"search_text"?: never,"status"?: Database["public"]['Enums']["job_status"],"updated_at"?: string,"updated_by"?: string | null,"vehicle_id"?: string
+                    "completed_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"customer_complaint"?: string | null,"customer_id"?: string,"deleted_at"?: string | null,"delivered_at"?: string | null,"id"?: string,"inspection_report"?: string | null,"job_number"?: string,"mileage_in"?: number,"next_service_date"?: string | null,"next_service_mileage"?: number | null,"received_at"?: string,"reminder_notified_at"?: string | null,"reminder_status"?: Database["public"]['Enums']["reminder_status"],"search_text"?: never,"status"?: Database["public"]['Enums']["job_status"],"updated_at"?: string,"updated_by"?: string | null,"vehicle_id"?: string
                   }
                   Relationships: [
                     {
@@ -396,6 +396,7 @@ isOneToOne: false
 "next_service_date": string | null,
 "next_service_mileage": number | null,
 "received_at": string,
+"reminder_notified_at": string | null,
 "reminder_status": Database["public"]['Enums']["reminder_status"],
 "search_text": string | null,
 "status": Database["public"]['Enums']["job_status"],
@@ -463,6 +464,7 @@ isOneToOne: false
 "next_service_date": string | null,
 "next_service_mileage": number | null,
 "received_at": string,
+"reminder_notified_at": string | null,
 "reminder_status": Database["public"]['Enums']["reminder_status"],
 "search_text": string | null,
 "status": Database["public"]['Enums']["job_status"],
@@ -481,6 +483,11 @@ isOneToOne: false
                            },
 "customer_last_visit_at":
 { Args: { "c": Omit<Database["public"]['Tables']["customers"]['Row'], Database["public"]['Tables']["customers"]['ComputedFields']> }; Returns: string
+                           },
+"dashboard_summary":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "completed_today": number,"delivered_today": number,"in_shop": Json,"received_today": number,"unpaid_count": number,"unpaid_total": number
+            }[]
                            },
 "escape_like":
 { Args: { "input": string }; Returns: string
@@ -559,6 +566,7 @@ isOneToOne: false
 "next_service_date": string | null,
 "next_service_mileage": number | null,
 "received_at": string,
+"reminder_notified_at": string | null,
 "reminder_status": Database["public"]['Enums']["reminder_status"],
 "search_text": string | null,
 "status": Database["public"]['Enums']["job_status"],
@@ -672,6 +680,7 @@ isOneToOne: false
 "next_service_date": string | null,
 "next_service_mileage": number | null,
 "received_at": string,
+"reminder_notified_at": string | null,
 "reminder_status": Database["public"]['Enums']["reminder_status"],
 "search_text": string | null,
 "status": Database["public"]['Enums']["job_status"],
@@ -724,6 +733,11 @@ isOneToOne: false
 "search_all":
 { Args: { "max_results"?: number,"q": string }; Returns: {
               "id": string,"kind": string,"matched_field": string,"matched_text": string,"meta": Json,"rank": number,"title": string
+            }[]
+                           },
+"service_due":
+{ Args: { "p_days_ahead"?: number,"p_days_overdue"?: number }; Returns: {
+              "brand": string,"customer_id": string,"customer_name": string,"days_until": number,"job_id": string,"last_mileage": number,"model": string,"next_service_date": string,"next_service_mileage": number,"phone_1": string,"plate_number": string,"plate_province": string,"plate_type": Database["public"]['Enums']["plate_type"],"reminder_notified_at": string,"reminder_status": Database["public"]['Enums']["reminder_status"],"vehicle_id": string
             }[]
                            },
 "vehicle_count":

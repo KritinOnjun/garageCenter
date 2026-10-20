@@ -45,7 +45,19 @@
   "search": {
     "label": "Search",
     "placeholder": "Search plate, name, phone, VIN…",
-    "shortcutHint": "Press / or Ctrl+K to search"
+    "shortcutHint": "Press / or Ctrl+K to search",
+    "typeMore": "Type at least 2 characters",
+    "searching": "Searching…",
+    "noResults": "No results for “{q}”",
+    "error": "Search failed. Please try again.",
+    "groups": {
+      "customer": "Customers",
+      "vehicle": "Vehicles",
+      "job": "Jobs"
+    },
+    "seeAll": "See all in “{group}”",
+    "matchedIn": "{field}:",
+    "results": "Search results"
   },
   "language": {
     "label": "Language",
@@ -108,7 +120,41 @@
   "dashboard": {
     "title": "Dashboard",
     "welcome": "Welcome, {name}",
-    "today": "Today is {date}"
+    "today": "Today is {date}",
+    "stats": {
+      "receivedToday": "Checked in today",
+      "completedToday": "Completed today",
+      "deliveredToday": "Delivered today",
+      "inShop": "Cars in the shop",
+      "unpaid": "Unpaid bills",
+      "unpaidCount": "{count, plural, one {# bill} other {# bills}}"
+    },
+    "inShop": {
+      "title": "Cars in the shop by status",
+      "empty": "No cars in the shop right now",
+      "days": "{days, plural, one {# day} other {# days}} in the shop",
+      "today": "Checked in today",
+      "viewAll": "View all jobs"
+    },
+    "serviceDue": {
+      "title": "Service due soon",
+      "description": "Due within 14 days or up to 90 days overdue",
+      "empty": "No services due",
+      "overdue": "{days, plural, one {# day} other {# days}} overdue",
+      "dueToday": "Due today",
+      "dueIn": "in {days, plural, one {# day} other {# days}}",
+      "atMileage": "or at {km, number} km",
+      "lastMileage": "Last mileage {km, number} km",
+      "markContacted": "Mark as contacted",
+      "contacted": "Contacted {date}",
+      "undo": "Undo",
+      "marked": "Marked as contacted",
+      "unmarked": "Contact undone",
+      "checkIn": "Check in"
+    },
+    "unpaid": {
+      "viewBills": "View unpaid bills"
+    }
   },
   "notFound": {
     "title": "Page not found",

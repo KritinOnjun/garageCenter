@@ -15,6 +15,8 @@ select is(normalize_search_text('   '), null, 'blank search text is NULL');
 select is(normalize_phone('081-234-5678'), '0812345678', 'phone: dashes removed');
 select is(normalize_phone('+66 81 234 5678'), '0812345678', 'phone: +66 mobile → 0');
 select is(normalize_phone('+66 2 123 4567'), '021234567', 'phone: +66 landline → 0');
+select is(normalize_phone('+66 81 234'), '081234', 'phone: typed +66 with part of a number → 0');
+select is(normalize_phone('6681234'), '6681234', 'phone: short number without + is not assumed to be +66');
 select is(normalize_phone('๐๘๑ ๒๓๔ ๕๖๗๘'), '0812345678', 'phone: Thai digits');
 select is(normalize_phone('ไม่มี'), null, 'phone without digits is NULL');
 

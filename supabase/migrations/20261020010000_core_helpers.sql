@@ -50,6 +50,8 @@ $$;
 
 -- Phone numbers: digits only; +66 / 66 country code → leading 0.
 -- "+66 81-234-5678" → "0812345678", "02-123 4567" → "021234567".
+-- A typed "+66" always means the country code, also for a partial number
+-- ("+66 81 234" → "081234"), so searching part of a number works.
 create function public.normalize_phone(input text)
 returns text
 language sql
@@ -58,9 +60,13 @@ parallel safe
 set search_path = ''
 as $$
   select nullif(
-           regexp_replace(
-             regexp_replace(public.normalize_thai(input), '\D', '', 'g'),
-             '^66(\d{8,9})$', '0\1'),
+           case
+             when public.normalize_thai(input) ~ '^\s*\+\s*66'
+               then '0' || substr(regexp_replace(public.normalize_thai(input), '\D', '', 'g'), 3)
+             else regexp_replace(
+                    regexp_replace(public.normalize_thai(input), '\D', '', 'g'),
+                    '^66(\d{8,9})$', '0\1')
+           end,
            '');
 $$;
 

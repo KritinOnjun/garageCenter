@@ -18,7 +18,7 @@
     "db:stop": "supabase stop",
     "db:status": "supabase status",
     "db:reset": "supabase db reset && pnpm db:dev-users",
-    "db:types": "supabase gen types typescript --local > src/types/database.ts",
+    "db:types": "supabase gen types typescript --local > src/types/database.ts.tmp && mv src/types/database.ts.tmp src/types/database.ts || (rm -f src/types/database.ts.tmp; exit 1)",
     "user:create": "tsx scripts/create-user.mts",
     "user:set-password": "tsx scripts/set-password.mts",
     "db:dev-users": "tsx scripts/dev-users.mts",

@@ -36,6 +36,8 @@ it.each([
   ["081-234-5678", "0812345678"],
   ["+66 81 234 5678", "0812345678"],
   ["+66 2 123 4567", "021234567"],
+  ["+66 81 234", "081234"], // part of a number, typed with the country code
+  ["6681234", "6681234"], // without "+", a short number is not assumed to be +66
   ["๐๘๑ ๒๓๔ ๕๖๗๘", "0812345678"],
   ["ไม่มี", null],
 ])("normalizePhone(%j) → %j", (input, expected) => {

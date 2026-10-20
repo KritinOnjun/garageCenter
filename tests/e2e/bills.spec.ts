@@ -27,6 +27,9 @@ async function newJobWithItem(page: Page) {
     .getByRole("button", { name: "บันทึก" })
     .click();
   await expect(page.getByText("บันทึกรายการซ่อมแล้ว")).toBeVisible();
+  // Saving items refreshes the page and re-creates the bill form with the new total:
+  // wait for it, or typing into the old form would be wiped by the refresh.
+  await expect(billSection(page).getByRole("textbox", { name: "ยอดเงินตามบิล (บาท)" })).toHaveValue("1200.00");
 }
 
 test.beforeEach(async ({ page }) => {

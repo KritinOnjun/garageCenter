@@ -127,7 +127,7 @@ test("search shortcut works with the physical / key and Ctrl+K", async ({ page }
   await page.goto("/th/login");
   await login(page, "th", OWNER);
   await expect(page).toHaveURL(/\/th$/);
-  const search = page.getByRole("searchbox");
+  const search = page.getByRole("combobox", { name: "ค้นหา" });
 
   await page.locator("body").click();
   await page.keyboard.press("Slash");

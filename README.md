@@ -3,9 +3,9 @@
 Web app for a small car repair garage in Thailand: customers, vehicles, repair jobs,
 documents and invoices, in Thai and English. Spec: [garage-app-prompt.md](garage-app-prompt.md).
 
-**Status:** Phase 5 (bills) done — login, database, customers & vehicles, jobs, plus recording the
-handwritten bills and their payments. The dashboard and global search arrive in Phase 6. This README
-is completed in Phase 7 (deploy, user management).
+**Status:** Phase 6 (dashboard + global search) done — login, database, customers & vehicles, jobs,
+handwritten bills, the dashboard and the top-bar search. Phase 7 (settings, user management, deploy)
+completes this README.
 
 ## Stack
 
@@ -179,3 +179,11 @@ tests/unit, tests/e2e      Vitest, Playwright
   bill (the number is never reused) and record a corrected one.
 - **Single-row RPCs** (`create_job`, `record_bill`): don't call `.single()` on them — supabase-js
   then types the result as `never`, which compiles but hides mistakes.
+- **Dashboard** (`src/features/dashboard`): today's counts are Bangkok days (`dashboard_summary()`).
+  "Service due soon" (`service_due()`) lists reminders due within 14 days or **up to 90 days
+  overdue**; older ones (customers who never came back) are hidden. "Mark as contacted" records the time.
+- **Global search** (top bar): `/api/search` → `search_all()`; results grouped, matches highlighted
+  with the same rules as the database (`src/features/search/highlight.ts`), keyboard ↑ ↓ Enter Esc,
+  `/` and Ctrl+K focus it. A typed `+66` always means the country code, also for part of a number.
+- `pnpm db:types` only replaces `src/types/database.ts` when generation succeeds (it used to write
+  the error message into the file when the database was down).

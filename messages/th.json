@@ -45,7 +45,19 @@
   "search": {
     "label": "ค้นหา",
     "placeholder": "ค้นหาทะเบียน ชื่อ เบอร์โทร เลขตัวถัง…",
-    "shortcutHint": "กด / หรือ Ctrl+K เพื่อค้นหา"
+    "shortcutHint": "กด / หรือ Ctrl+K เพื่อค้นหา",
+    "typeMore": "พิมพ์อย่างน้อย 2 ตัวอักษร",
+    "searching": "กำลังค้นหา…",
+    "noResults": "ไม่พบผลลัพธ์สำหรับ “{q}”",
+    "error": "ค้นหาไม่สำเร็จ กรุณาลองใหม่อีกครั้ง",
+    "groups": {
+      "customer": "ลูกค้า",
+      "vehicle": "รถ",
+      "job": "งานซ่อม"
+    },
+    "seeAll": "ดูทั้งหมดใน “{group}”",
+    "matchedIn": "{field}:",
+    "results": "ผลการค้นหา"
   },
   "language": {
     "label": "ภาษา",
@@ -108,7 +120,41 @@
   "dashboard": {
     "title": "หน้าหลัก",
     "welcome": "ยินดีต้อนรับ คุณ{name}",
-    "today": "วันนี้ {date}"
+    "today": "วันนี้ {date}",
+    "stats": {
+      "receivedToday": "รับรถวันนี้",
+      "completedToday": "ซ่อมเสร็จวันนี้",
+      "deliveredToday": "ส่งมอบวันนี้",
+      "inShop": "รถในอู่ตอนนี้",
+      "unpaid": "บิลค้างชำระ",
+      "unpaidCount": "{count, number} บิล"
+    },
+    "inShop": {
+      "title": "รถในอู่ตามสถานะ",
+      "empty": "ไม่มีรถในอู่ตอนนี้",
+      "days": "อยู่ในอู่ {days, number} วัน",
+      "today": "รับรถวันนี้",
+      "viewAll": "ดูงานซ่อมทั้งหมด"
+    },
+    "serviceDue": {
+      "title": "ถึงกำหนดเช็คระยะ",
+      "description": "นัดภายใน 14 วัน หรือเลยกำหนดไม่เกิน 90 วัน",
+      "empty": "ไม่มีรถถึงกำหนดเช็คระยะ",
+      "overdue": "เลยกำหนด {days, number} วัน",
+      "dueToday": "ครบกำหนดวันนี้",
+      "dueIn": "อีก {days, number} วัน",
+      "atMileage": "หรือที่ {km, number} กม.",
+      "lastMileage": "เลขไมล์ล่าสุด {km, number} กม.",
+      "markContacted": "ติดต่อแล้ว",
+      "contacted": "ติดต่อแล้วเมื่อ {date}",
+      "undo": "ยกเลิก",
+      "marked": "บันทึกว่าติดต่อลูกค้าแล้ว",
+      "unmarked": "ยกเลิกการบันทึกติดต่อแล้ว",
+      "checkIn": "รับรถเข้าซ่อม"
+    },
+    "unpaid": {
+      "viewBills": "ดูบิลค้างชำระ"
+    }
   },
   "notFound": {
     "title": "ไม่พบหน้าที่ต้องการ",
