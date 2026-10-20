@@ -1,4 +1,4 @@
-// Create an app user (the first owner, or staff before Settings exists).
+// Create an app user: the first owner after a deploy (later users are added in Settings).
 //
 //   pnpm user:create --username somchai --password '…' --name 'สมชาย' --role owner
 //

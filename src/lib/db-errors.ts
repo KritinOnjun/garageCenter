@@ -23,6 +23,7 @@ const RAISED: Record<string, string> = {
   invoice_is_void: "voided",
   invoice_not_found: "notFound",
   not_allowed: "notAllowed",
+  last_owner: "lastOwner",
 };
 
 /** Messages raised by our functions that point at one form field. */

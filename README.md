@@ -3,9 +3,9 @@
 Web app for a small car repair garage in Thailand: customers, vehicles, repair jobs,
 documents and invoices, in Thai and English. Spec: [garage-app-prompt.md](garage-app-prompt.md).
 
-**Status:** Phase 6 (dashboard + global search) done — login, database, customers & vehicles, jobs,
-handwritten bills, the dashboard and the top-bar search. Phase 7 (settings, user management, deploy)
-completes this README.
+**Status:** all 7 phases done — login, database, customers & vehicles, jobs, handwritten bills,
+dashboard, global search, settings and user management. Next: [deploy](#deploy-to-production)
+and go through the [go-live checklist](#go-live-checklist).
 
 ## Stack
 
@@ -31,29 +31,39 @@ Supabase Studio (database UI) is at http://127.0.0.1:55323.
 
 ### Environment variables
 
-| Variable                               | Where           | Purpose                                                              |
-| -------------------------------------- | --------------- | -------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SUPABASE_URL`             | browser+server  | Supabase API URL                                                     |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | browser+server  | Public key; access is limited by Row Level Security                  |
-| `SUPABASE_SECRET_KEY`                  | **server only** | Bypasses RLS. Used by the `user:*` scripts (and Settings in Phase 7) |
+| Variable                               | Where           | Purpose                                                         |
+| -------------------------------------- | --------------- | --------------------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`             | browser+server  | Supabase API URL                                                |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | browser+server  | Public key; access is limited by Row Level Security             |
+| `SUPABASE_SECRET_KEY`                  | **server only** | Bypasses RLS. Used by Settings → Users and the `user:*` scripts |
 
 ## Users
 
 Everyone signs in with a **username + password** — no email needed. Give each worker their
 own account (never a shared login) so jobs, edits and uploads record who did them.
-Public sign-up is disabled; the owner creates every account:
+Public sign-up is disabled; the owner creates every account in **Settings → Users**
+(ตั้งค่า → ผู้ใช้งาน): add a user, edit the name or role, set a new password when someone forgets
+theirs, and deactivate people who leave (their name stays on old jobs; they can be reactivated).
+
+The first owner of a new installation is created from the command line (the scripts also work
+any time, e.g. if the only owner forgets their password):
 
 ```bash
 pnpm user:create --username <username> --password <min 8 chars> --name '<display name>' --role owner|staff
-pnpm user:set-password --username <username> --password <new password>   # forgotten password
+pnpm user:set-password --username <username> --password <new password>
 ```
 
 - Usernames: 3–32 characters, `a–z 0–9 . _ -`, case-insensitive. The display name can be Thai.
 - Supabase Auth needs an email, so `somchai` is stored as `somchai@garage.local` behind the
   scenes (`src/lib/auth/username.ts`). That address is never shown and never mailed: accounts
   are created already confirmed, so no SMTP setup is needed.
-- New users always start as `staff` (database trigger); the script then sets the role with the
-  secret key. Nobody can change their own role or username (column privileges + RLS).
+- New users always start as `staff` (database trigger); Settings / the script then sets the role
+  with the secret key. Nobody can change their own role or username (column privileges + RLS).
+- There is always at least one active owner: the database refuses to demote or deactivate the
+  last one (`profiles_keep_an_owner` trigger), and nobody can deactivate themselves.
+- Deactivating a user bans them in Auth, deletes their sessions (trigger) and hides all data from
+  them at once (RLS checks `is_active`). An access token already in their browser expires within
+  the hour and is refused meanwhile.
 
 ## Database
 
@@ -73,18 +83,18 @@ creates the test users `owner` / `owner-pass-2026` and `staff` / `staff-pass-202
 
 ### Data model
 
-| Table                                                      | Notes                                                                                                                      |
-| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `customers`                                                | soft delete; `phone_*_digits` for duplicate checks; `tax_id`/`tax_branch` for companies                                    |
-| `vehicles`                                                 | current owner; `plate_type` normal / red (ป้ายแดง) / none; plate unique per province, VIN unique                           |
-| `vehicle_owner_changes`                                    | written by trigger when a vehicle is transferred                                                                           |
-| `jobs`                                                     | one per visit; `JOB-YYYYMM-0001`; status times, service reminder; soft delete                                              |
-| `job_status_history`                                       | written by trigger on every status change                                                                                  |
-| `job_items`                                                | repair lines; `line_total` computed; locked while the job has a live invoice                                               |
-| `invoices` / `invoice_items`                               | written only by `issue_invoice()` / `void_invoice()`; copy of lines + customer/vehicle/shop                                |
-| `payments`                                                 | cash / transfer / PromptPay / card; keep `paid_amount` / `payment_status` current                                          |
-| `documents`                                                | scans per job; files in Storage bucket `job-documents`; soft delete                                                        |
-| `profiles`, `shop_settings`, `provinces`, `vehicle_brands` | users, invoice header, 77 provinces (Thai names only), brands (English names only; Thai spellings are search-only aliases) |
+| Table                                                      | Notes                                                                                                                    |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `customers`                                                | soft delete; `phone_*_digits` for duplicate checks; `tax_id`/`tax_branch` for companies                                  |
+| `vehicles`                                                 | current owner; `plate_type` normal / red (ป้ายแดง) / none; plate unique per province, VIN unique                         |
+| `vehicle_owner_changes`                                    | written by trigger when a vehicle is transferred                                                                         |
+| `jobs`                                                     | one per visit; `JOB-YYYYMM-0001`; status times, service reminder; soft delete                                            |
+| `job_status_history`                                       | written by trigger on every status change                                                                                |
+| `job_items`                                                | repair lines; `line_total` computed; locked while the job has a live invoice                                             |
+| `invoices` / `invoice_items`                               | handwritten bills, written only by `record_bill()` / `void_invoice()`; copy of lines + customer/vehicle                  |
+| `payments`                                                 | cash / transfer / PromptPay / card; keep `paid_amount` / `payment_status` current                                        |
+| `documents`                                                | scans per job; files in Storage bucket `job-documents`; soft delete                                                      |
+| `profiles`, `shop_settings`, `provinces`, `vehicle_brands` | users, shop details, 77 provinces (Thai names only), brands (English names only; Thai spellings are search-only aliases) |
 
 Rules enforced **in the database**, so no screen can get them wrong:
 
@@ -95,8 +105,9 @@ Rules enforced **in the database**, so no screen can get them wrong:
   Deactivated users see nothing.
 - **Numbers:** `JOB-` / `INV-YYYYMM-0001` from a locked counter in **Bangkok** month — unique
   under concurrency, no gaps, never chosen by the client.
-- **Money:** `numeric`; invoice totals are computed by `issue_invoice()` from the repair items
-  (VAT added on top, or extracted when prices include VAT — `shop_settings.prices_include_vat`).
+- **Money:** `numeric`; a bill's total is the amount written on the paper bill (`record_bill()`),
+  pre-filled from the repair items. (`issue_invoice()` and the VAT columns from the original spec
+  are still in the schema but unused — bills are handwritten.)
 - **Storage:** private bucket, 20 MB, PDF/JPEG/PNG/WebP/HEIC, path
   `{vehicle_id}/{job_id}/{doc_type}/{uuid}.{ext}` checked against the job; no overwrites;
   only the owner deletes files. (Thai file names are kept in `documents.file_name` — Storage
@@ -123,10 +134,15 @@ Benchmark (`pnpm db:bench`, 50k jobs, RLS on): p95 ≈ 95 ms, median ≈ 60 ms; 
 | `pnpm test`                 | Vitest unit tests (`tests/unit`)                                        |
 | `pnpm db:test`              | pgTAP database tests (`supabase/tests`)                                 |
 | `pnpm exec playwright test` | Browser tests (`tests/e2e`); needs local Supabase + test users          |
+| `pnpm user:create`          | Create a user (first owner) — see [Users](#users)                       |
+| `pnpm user:set-password`    | Set a user's password from the command line                             |
 | `pnpm format`               | Prettier                                                                |
 
 The e2e tests use the test users from `pnpm db:reset` (or `pnpm db:dev-users`);
-override with `E2E_*` env vars.
+override with `E2E_*` env vars. Run them against a production build, e.g.
+`pnpm build && pnpm start -p 3100` and `E2E_BASE_URL=http://localhost:3100 pnpm exec playwright test`.
+They add data (jobs, bills, `e2e.*` users) — local only, `pnpm db:reset` clears it.
+**Never point them at production.**
 
 ## Project layout
 
@@ -187,3 +203,130 @@ tests/unit, tests/e2e      Vitest, Playwright
   `/` and Ctrl+K focus it. A typed `+66` always means the country code, also for part of a number.
 - `pnpm db:types` only replaces `src/types/database.ts` when generation succeeds (it used to write
   the error message into the file when the database was down).
+- **Settings** (`src/features/settings`, owner only): shop details (the shop name shows in the top
+  bar) and user management. User management needs the secret key, so it runs only in Server
+  Actions after `requireOwner()` (`src/lib/supabase/admin.ts` is `server-only`).
+
+## Deploy to production
+
+Production = a **Supabase** project + a **Vercel** project, both in **Singapore** (closest to
+Thailand). Free tiers work for trying it out; see [Costs and backups](#costs-and-backups) before
+real use.
+
+### 1. Supabase project
+
+1. [supabase.com](https://supabase.com) → New project. Region **Southeast Asia (Singapore)**,
+   a strong database password (keep it in a password manager).
+2. Link it and push the schema (migrations only — **never** run `seed.sql` against production):
+
+   ```bash
+   pnpm exec supabase login
+   pnpm exec supabase link --project-ref <project-ref>   # asks for the database password
+   pnpm exec supabase db push                            # applies supabase/migrations/
+   ```
+
+   This also creates the private `job-documents` Storage bucket (20 MB per file).
+
+3. Dashboard → **Authentication → Sign In / Providers**:
+   - **Allow new users to sign up: off** (only the owner creates accounts).
+   - **Email** provider: **on** (usernames sign in through it), **Confirm email**: either —
+     accounts are created already confirmed, so no email is ever sent.
+   - Minimum password length: **8** (matches the app).
+4. Dashboard → **Project Settings → API Keys**: copy the project URL, the **publishable** key and a
+   **secret** key.
+
+`supabase/config.toml` only configures the local stack; the dashboard settings above are what count
+in the cloud.
+
+### 2. First owner
+
+From your PC, with the production values in the environment (not in `.env.local`, which is for the
+local stack):
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co SUPABASE_SECRET_KEY=sb_secret_… \
+  pnpm user:create --username <owner> --password '<min 8 chars>' --name '<ชื่อ>' --role owner
+```
+
+If this fails with an "invalid email" error, Supabase is rejecting the hidden
+`@garage.local` placeholder (see the checklist): change `USERNAME_EMAIL_DOMAIN` in
+`src/lib/auth/username.ts` to a domain you control (e.g. `users.<your-shop-domain>`) before anyone
+signs in. Nothing is ever sent to it.
+
+Everyone else is then added by the owner in **Settings → Users**.
+
+### 3. Vercel project
+
+1. [vercel.com](https://vercel.com) → Add New → Project → import this Git repository
+   (framework Next.js, package manager pnpm — detected automatically).
+2. **Environment Variables** (Production, and Preview if you use it):
+
+   | Name                                   | Value                                 |
+   | -------------------------------------- | ------------------------------------- |
+   | `NEXT_PUBLIC_SUPABASE_URL`             | `https://<project-ref>.supabase.co`   |
+   | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | `sb_publishable_…`                    |
+   | `SUPABASE_SECRET_KEY`                  | `sb_secret_…` — mark it **Sensitive** |
+
+   Never give the secret key a `NEXT_PUBLIC_` prefix.
+
+3. Deploy. `vercel.json` pins the server functions to **`sin1`** (Singapore), next to the database.
+4. Optional: Settings → Domains for your own domain. No Supabase URL settings are needed (the app
+   sends no emails and uses no OAuth redirects).
+
+### Updating production
+
+Commit migrations with the code, then **`supabase db push` first, deploy second** (new code may
+need the new schema). Migrations must stay backwards compatible for the minute in between.
+Run `pnpm check`, `pnpm db:test` and the e2e tests locally before pushing.
+
+### Go-live checklist
+
+- [ ] Supabase project and Vercel functions are both in **Singapore** (Supabase: Project Settings →
+      General; Vercel: Project → Settings → Functions shows `sin1`).
+- [ ] `supabase db push` applied every migration (`pnpm exec supabase migration list` shows local =
+      remote).
+- [ ] Sign-ups disabled; Email provider enabled; minimum password length 8.
+- [ ] **`@garage.local` works on the cloud:** `pnpm user:create` for the first owner succeeded and the
+      owner can sign in on the deployed site. Then add a test staff user in Settings, sign in as them,
+      deactivate them and check the sign-in is refused.
+- [ ] Staff cannot open `/th/settings` (they land on the dashboard).
+- [ ] The three env vars are set on Vercel; `SUPABASE_SECRET_KEY` is marked Sensitive and has no
+      `NEXT_PUBLIC_` prefix.
+- [ ] Upload a photo from a phone (incl. an iPhone HEIC) to a test job, open it, then delete the test
+      job as the owner.
+- [ ] Search feels instant on the deployed site (type a plate and a phone number). For numbers,
+      run the benchmark on a **separate staging project** in the same region — it loads 50k fake jobs,
+      never run it on production. After `supabase db push` and one `pnpm user:create … --role staff`
+      there:
+      `psql "$STAGING_DB_URL" -f supabase/perf/search-benchmark-load.sql -f supabase/perf/search-benchmark-run.sql -f supabase/perf/search-benchmark-cleanup.sql`
+      (target: p95 under 300 ms).
+- [ ] Shop details filled in under Settings (the name shows in the top bar).
+- [ ] Backups decided (below) and the database password + secret key stored safely.
+
+### Costs and backups
+
+- **Supabase Free** pauses a project after 7 days without activity (e.g. a long holiday) and has
+  no downloadable backups; 500 MB database, 1 GB file storage (scans add up).
+  **Pro** (about US$25/month) never pauses, keeps 7 days of daily backups and includes 8 GB
+  database / 100 GB storage — recommended once the shop relies on it. Point-in-time recovery is a
+  paid add-on.
+- Extra safety on any plan: a periodic `pnpm exec supabase db dump --linked -f backup.sql`
+  (schema) and `--data-only` dump, kept off-site. Storage files are not in database dumps.
+- **Vercel Hobby** is for non-commercial use; a business should use **Pro**.
+
+### Service reminders over LINE (future)
+
+Not built. Extension point: a daily job at 08:00 Bangkok time (Vercel Cron `0 1 * * *` UTC, or
+Supabase `pg_cron` + an Edge Function) calls `service_due()` and sends each customer a message
+through the **LINE Messaging API** (an official account; LINE Notify was discontinued in 2025),
+then sets `jobs.reminder_notified_at` like "Mark as contacted" does. Customers would first have to
+add the shop's LINE account and be linked to their customer record.
+
+## Known gaps
+
+- No offline mode: the shop needs internet (a phone hotspot works).
+- Bills are recorded, not printed; there is no VAT calculation or e-Tax invoice.
+- Dark mode and a mobile-first layout are not done (designed for a PC; usable on a tablet).
+- No audit-log screen: who created/changed each record is stored (`created_by` / `updated_by`,
+  status history) and shown for documents and payments, but there is no page listing all changes.
+- Users are listed up to 1,000 (plenty for one garage).

@@ -1,7 +1,9 @@
 import { WrenchIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { getShopSettings } from "@/features/settings/queries";
 import { Link } from "@/i18n/navigation";
 import { getCurrentUser, requireUser } from "@/lib/auth/session";
 import { LanguageSwitcher } from "./language-switcher";
@@ -30,6 +32,17 @@ async function UserMenuForUser() {
   return <UserMenu user={{ displayName, username, role }} />;
 }
 
+// The shop name from Settings; the app name until it loads (or if it fails).
+async function ShopName() {
+  const [shop, locale, t] = await Promise.all([
+    getShopSettings().catch(() => null),
+    getLocale(),
+    getTranslations("common"),
+  ]);
+  const name = (locale === "en" && shop?.shop_name_en) || shop?.shop_name || t("appName");
+  return <>{name}</>;
+}
+
 export function Sidebar() {
   return (
     <Suspense fallback={<SidebarNav showOwnerItems={false} />}>
@@ -52,7 +65,11 @@ export function TopBar() {
         className="flex shrink-0 items-center gap-2 rounded-lg px-1 text-lg font-semibold outline-none focus-visible:ring-3 focus-visible:ring-slate-900 lg:w-56"
       >
         <WrenchIcon className="size-6" aria-hidden />
-        <span className="hidden sm:inline">{t("appName")}</span>
+        <span className="hidden max-w-44 truncate lg:inline">
+          <Suspense fallback={t("appName")}>
+            <ShopName />
+          </Suspense>
+        </span>
       </Link>
       <SearchBox className="max-w-2xl min-w-0 flex-1" />
       <div className="ml-auto flex shrink-0 items-center gap-2">

@@ -27,6 +27,9 @@ export async function signIn(input: unknown): Promise<SignInResult> {
       case "invalid_credentials":
         return { ok: false, error: "invalidCredentials" };
       case "user_banned":
+        // Drop any old session left in this browser from before the account was
+        // deactivated, so reactivating it later doesn't silently sign them back in.
+        await supabase.auth.signOut({ scope: "local" });
         return { ok: false, error: "inactive" };
       case "over_request_rate_limit":
         return { ok: false, error: "rateLimited" };

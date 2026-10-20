@@ -115,7 +115,9 @@
     "price": "Price must be 0 or more (up to 2 decimals)",
     "amount": "Enter an amount (up to 2 decimals)",
     "positiveAmount": "Amount must be more than 0",
-    "dateFuture": "The date can't be in the future"
+    "dateFuture": "The date can't be in the future",
+    "password": "Password must be at least 8 characters",
+    "usernameTaken": "This username is already taken"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -635,6 +637,84 @@
       "alreadyBilled": "This job already has a bill",
       "jobCancelled": "A cancelled job can't have a bill",
       "voided": "This bill has been voided"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "shop": {
+      "title": "Shop details",
+      "description": "The shop name is shown in the top bar.",
+      "name": "Shop name (Thai)",
+      "nameEn": "Shop name (English)",
+      "address": "Address",
+      "phone": "Shop phone",
+      "taxId": "Tax ID",
+      "saved": "Shop details saved"
+    },
+    "users": {
+      "title": "Users",
+      "description": "Give every worker their own account so the system records who did what.",
+      "add": "Add user",
+      "columns": {
+        "name": "Name",
+        "username": "Username",
+        "role": "Role",
+        "status": "Status",
+        "lastSignIn": "Last sign-in",
+        "actions": "Manage"
+      },
+      "you": "(you)",
+      "active": "Active",
+      "inactive": "Deactivated",
+      "never": "Never",
+      "fields": {
+        "displayName": "Display name",
+        "username": "Username",
+        "password": "Password",
+        "newPassword": "New password",
+        "role": "Role"
+      },
+      "hints": {
+        "username": "a–z, digits and . _ - (3–32 characters); used to sign in, can't be changed later",
+        "password": "At least 8 characters. Tell the person yourself.",
+        "role": "Owners manage users and settings; staff can do everything else."
+      },
+      "roles": {
+        "owner": "Owner",
+        "staff": "Staff"
+      },
+      "create": {
+        "title": "New user",
+        "submit": "Add user",
+        "created": "User “{username}” added"
+      },
+      "edit": {
+        "button": "Edit",
+        "title": "Edit “{username}”",
+        "saved": "User saved"
+      },
+      "password": {
+        "button": "Set new password",
+        "title": "Set a new password for “{username}”",
+        "description": "Use this when someone forgets their password. Tell them the new one yourself.",
+        "saved": "New password set"
+      },
+      "deactivate": {
+        "button": "Deactivate",
+        "title": "Deactivate “{name}”?",
+        "description": "Use this when someone leaves. They can't sign in any more, but their name stays on past jobs and documents. You can reactivate them later.",
+        "confirm": "Deactivate",
+        "done": "User deactivated"
+      },
+      "activate": {
+        "button": "Reactivate",
+        "done": "User reactivated"
+      },
+      "errors": {
+        "usernameTaken": "This username is already taken",
+        "lastOwner": "There must be at least one active owner",
+        "self": "You can't deactivate your own account"
+      }
     }
   }
 }

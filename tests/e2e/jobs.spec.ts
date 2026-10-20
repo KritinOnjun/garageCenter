@@ -99,6 +99,11 @@ test("job page: status, repair items with live totals, details, documents", asyn
     .filter({ has: page.getByRole("button", { name: "เพิ่มรายการ" }) });
   await itemsForm.getByRole("button", { name: "บันทึก" }).click();
   await expect(page.getByText("บันทึกรายการซ่อมแล้ว")).toBeVisible();
+  // The refreshed page re-creates the form with the saved rows: wait for it, or the
+  // reorder below could land on the old form and be wiped.
+  await expect(
+    itemsForm.getByText("มีการแก้ไขที่ยังไม่ได้บันทึก").filter({ visible: true }),
+  ).toHaveCount(0);
 
   // Reorder and persist
   await page.getByRole("button", { name: "รายการที่ 2 · เลื่อนขึ้น" }).click();
